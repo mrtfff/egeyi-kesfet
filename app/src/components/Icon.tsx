@@ -1,11 +1,14 @@
 import {
   Activity,
   Award,
+  BedDouble,
   BookOpen,
   Building2,
   Coffee,
   Compass,
   Flag,
+  FlaskConical,
+  GraduationCap,
   Landmark,
   Leaf,
   Map as MapIcon,
@@ -13,6 +16,7 @@ import {
   Palette,
   Sparkles,
   Star,
+  TrainFront,
   Trophy,
   type LucideIcon,
 } from "lucide-react";
@@ -27,6 +31,10 @@ export const CATEGORY_ICONS: Record<Category, LucideIcon> = {
   sport: Activity,
   health: Award,
   admin: Landmark,
+  myo: GraduationCap,
+  institute: FlaskConical,
+  dorm: BedDouble,
+  gate: TrainFront,
 };
 
 export const ACHIEVEMENT_ICONS: Record<string, LucideIcon> = {

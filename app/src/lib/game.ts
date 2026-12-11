@@ -9,7 +9,26 @@ export const CATEGORY_LABELS: Record<Category, Record<Lang, string>> = {
   sport: { tr: "Spor", en: "Sport" },
   health: { tr: "Sağlık", en: "Health" },
   admin: { tr: "İdari", en: "Admin" },
+  myo: { tr: "Yüksekokul", en: "School" },
+  institute: { tr: "Enstitü", en: "Institute" },
+  dorm: { tr: "Yurt", en: "Dorm" },
+  gate: { tr: "Ulaşım", en: "Transit" },
 };
+
+export const CATEGORY_ORDER: Category[] = [
+  "faculty",
+  "myo",
+  "institute",
+  "library",
+  "food",
+  "green",
+  "sport",
+  "art",
+  "health",
+  "dorm",
+  "gate",
+  "admin",
+];
 
 export const CATEGORY_COLORS: Record<Category, string> = {
   faculty: "#242368",
@@ -20,6 +39,10 @@ export const CATEGORY_COLORS: Record<Category, string> = {
   sport: "#00B0F0",
   health: "#C62828",
   admin: "#5C6B8A",
+  myo: "#0D71D1",
+  institute: "#545389",
+  dorm: "#7C7BA4",
+  gate: "#5C6B8A",
 };
 
 export const LEVELS = [
@@ -108,19 +131,27 @@ export function startOfToday(): number {
   return d.getTime();
 }
 
-export function dailyQuests(state: PersistedState, pois: Poi[]): Quest[] {
+export function pickDailyQuestIds(state: PersistedState, pois: Poi[]): string[] {
   const rand = mulberry32(hash32(`${state.userId}:${todayKey()}`));
   const pool = [...pois];
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
-  const start = startOfToday();
   const fresh = pool.filter((p) => !state.discoveries[p.id]);
-  const selected = (fresh.length >= 3 ? fresh : pool).slice(0, 3);
-  return selected.map((p) => ({
-    poiId: p.id,
-    done: (state.discoveries[p.id]?.firstAt ?? 0) >= start,
+  return (fresh.length >= 3 ? fresh : pool).slice(0, 3).map((p) => p.id);
+}
+
+export function dailyQuests(state: PersistedState, pois: Poi[]): Quest[] {
+  // Günün üç görevi gün içinde sabit kalır; tamamlanan görevin yerine yenisi gelmez.
+  const ids =
+    state.daily?.date === todayKey() && state.daily.questIds.length === 3
+      ? state.daily.questIds
+      : pickDailyQuestIds(state, pois);
+  const start = startOfToday();
+  return ids.map((id) => ({
+    poiId: id,
+    done: (state.discoveries[id]?.firstAt ?? 0) >= start,
   }));
 }
 

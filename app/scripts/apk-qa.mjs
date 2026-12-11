@@ -14,6 +14,7 @@ await page.waitForTimeout(400);
 await page.getByRole("button", { name: /Devam/ }).click();
 await page.waitForTimeout(400);
 await page.screenshot({ path: "/tmp/opencode/ege/shots/apk-11-mode.png" });
+await page.locator("#nick").fill("Test");
 await page.getByRole("button", { name: /^Başla$/ }).click();
 await page.waitForSelector(".map-canvas", { timeout: 20000 });
 await page.waitForTimeout(7000);

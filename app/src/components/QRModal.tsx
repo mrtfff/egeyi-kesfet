@@ -8,14 +8,17 @@ export function QRModal({ onClose, onToast }: { onClose: () => void; onToast: (m
   const t = useT();
   const userId = useStore((s) => s.userId);
   const nickname = useStore((s) => s.nickname);
+  const avatarSeed = useStore((s) => s.avatarSeed);
+  const xp = useStore((s) => s.xp);
+  const badges = useStore((s) => Object.keys(s.achievements).length);
   const [src, setSrc] = useState<string | null>(null);
 
   useEffect(() => {
     void QRCode.toDataURL(
-      JSON.stringify({ v: 1, id: userId, nick: nickname, app: "egeyi-kesfet" }),
+      JSON.stringify({ v: 1, t: "friend", id: userId, nick: nickname, av: avatarSeed, xp, badges, app: "egeyi-kesfet" }),
       { margin: 1, width: 512, color: { dark: "#242368", light: "#ffffff" }, errorCorrectionLevel: "M" }
     ).then(setSrc);
-  }, [userId, nickname]);
+  }, [userId, nickname, avatarSeed, xp, badges]);
 
   return (
     <div className="modal-backdrop" onClick={onClose}>

@@ -5,6 +5,7 @@ await page.goto("http://localhost:4173/", {waitUntil:"domcontentloaded"});
 await page.waitForTimeout(700);
 await page.getByRole("button",{name:/^Devam$/}).click();
 await page.getByRole("button",{name:/^Devam$/}).click();
+await page.locator("#nick").fill("Test");
 await page.getByRole("button",{name:/^Başla$/}).click();
 await page.waitForTimeout(5000);
 await page.screenshot({path:"/tmp/opencode/ege/shots/50-desktop-map.png"});

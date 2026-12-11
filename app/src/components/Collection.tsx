@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Check, Lock } from "lucide-react";
 import { POIS, useStore } from "../lib/store";
 import { useT } from "../lib/hooks";
-import { CATEGORY_COLORS, CATEGORY_LABELS } from "../lib/game";
+import { CATEGORY_COLORS, CATEGORY_LABELS, CATEGORY_ORDER } from "../lib/game";
 import { CategoryIcon } from "./Icon";
 import type { Category } from "../lib/types";
 
@@ -14,7 +14,7 @@ export function Collection({ onOpenPoi }: { onOpenPoi: (id: string) => void }) {
 
   const count = Object.keys(discoveries).length;
   const pct = Math.round((count / POIS.length) * 100);
-  const categories = useMemo(() => Array.from(new Set(POIS.map((p) => p.category))), []);
+  const categories = useMemo(() => CATEGORY_ORDER.filter((c) => POIS.some((p) => p.category === c)), []);
   const list = POIS.filter((p) => filter === "all" || p.category === filter);
 
   return (

@@ -463,6 +463,41 @@ body {
 .poi-sheet .btn {
   flex: 1;
 }
+.poi-sheet--empty {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.poi-empty__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--ege-turkuaz-100);
+  color: var(--ege-navy-600);
+  flex: 0 0 auto;
+}
+[data-theme="dark"] .poi-empty__icon {
+  background: rgba(81, 214, 247, 0.14);
+  color: #51d6f7;
+}
+.poi-empty__body {
+  flex: 1;
+  min-width: 0;
+}
+.poi-empty__body .poi-sheet__name {
+  margin-top: 2px;
+}
+.poi-empty__text {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+.poi-empty__body .btn {
+  margin-top: 10px;
+}
 .done-tag {
   display: inline-flex;
   align-items: center;
@@ -475,14 +510,53 @@ body {
   border-radius: 999px;
   white-space: nowrap;
 }
-[data-theme="dark"] .done-tag {
+[data-theme="dark"] .poi-sheet--empty {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.poi-empty__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--ege-turkuaz-100);
+  color: var(--ege-navy-600);
+  flex: 0 0 auto;
+}
+[data-theme="dark"] .poi-empty__icon {
+  background: rgba(81, 214, 247, 0.14);
+  color: #51d6f7;
+}
+.poi-empty__body {
+  flex: 1;
+  min-width: 0;
+}
+.poi-empty__body .poi-sheet__name {
+  margin-top: 2px;
+}
+.poi-empty__text {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+.poi-empty__body .btn {
+  margin-top: 10px;
+}
+.done-tag {
   background: rgba(20, 122, 79, 0.25);
   color: #7fd9ac;
 }
 
 /* Marker */
 .ege-marker {
-  position: relative;
+  /* MapLibre marker konumunu transform ile verir; eleman mutlaka
+     absolute olmalı, aksi halde marker'lar akışta kayar. */
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 28px;
   height: 28px;
   padding: 0;
@@ -491,7 +565,10 @@ body {
   background: var(--pin, #242368);
   box-shadow: 0 3px 10px rgba(18, 20, 58, 0.35);
   cursor: pointer;
-  transition: transform 0.15s var(--ease-standard);
+  /* MapLibre marker konumunu transform ile günceller; burada transform
+     geçişi/ölçeklemesi olursa marker zoom sırasında kayar. */
+  transition: box-shadow 0.15s var(--ease-standard), background 0.15s var(--ease-standard),
+    border-color 0.15s var(--ease-standard);
 }
 .ege-marker::after {
   content: "";
@@ -502,11 +579,10 @@ body {
   opacity: 0.95;
 }
 .ege-marker:hover {
-  transform: scale(1.12);
+  box-shadow: 0 0 0 3px rgba(81, 214, 247, 0.35), 0 4px 14px rgba(18, 20, 58, 0.45);
 }
 .ege-marker.is-selected {
-  transform: scale(1.22);
-  box-shadow: 0 0 0 4px rgba(81, 214, 247, 0.45), 0 4px 14px rgba(18, 20, 58, 0.45);
+  box-shadow: 0 0 0 4px rgba(81, 214, 247, 0.55), 0 4px 16px rgba(18, 20, 58, 0.5);
   z-index: 2;
 }
 .ege-marker.is-discovered {
@@ -1794,4 +1870,157 @@ body {
   animation-duration: 0.001ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.001ms !important;
+}
+
+/* ---------- Arkadaşlar / hediyeler ---------- */
+.friend-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--color-border);
+}
+.friend-row:last-child {
+  border-bottom: 0;
+}
+.friend-avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  flex: 0 0 auto;
+}
+.friend-meta {
+  flex: 1;
+  min-width: 0;
+}
+.friend-meta b {
+  display: block;
+  font-size: 13.5px;
+  color: var(--color-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.friend-meta span {
+  display: block;
+  font-size: 10.5px;
+  color: var(--color-text-muted);
+  margin-top: 1px;
+}
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.gift-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.gift-item.is-active {
+  border-color: var(--color-primary);
+  background: var(--ege-turkuaz-100);
+  color: var(--ege-navy-700);
+}
+[data-theme="dark"] .gift-item.is-active {
+  background: rgba(81, 214, 247, 0.14);
+  color: #ecf8fc;
+}
+.gift-code {
+  width: 100%;
+  min-height: 108px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font: 11px/1.5 var(--font-mono);
+  resize: vertical;
+}
+.qr-scanner {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0e0e2a;
+  display: grid;
+  place-items: center;
+}
+.qr-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.qr-scanner__hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  color: #a7a7c3;
+  font-size: 12px;
+  text-align: center;
+  padding: 20px;
+}
+.qr-frame {
+  position: absolute;
+  inset: 18%;
+  border: 3px solid #51d6f7;
+  border-radius: 18px;
+  box-shadow: 0 0 0 999px rgba(14, 14, 42, 0.35);
+  pointer-events: none;
+}
+.qr-scanner__error {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ege-danger);
+}
+.memory-share-preview {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface-2);
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+.memory-share-preview p {
+  margin: 0;
+}
+.memory-share-targets {
+  margin-bottom: 12px;
+}
+.memory-share-targets__label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+}
+.memory-share-targets .chip-row {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.memory-share-targets__hint {
+  margin: 7px 0 0;
+  font-size: 11.5px;
+  color: var(--color-text-muted);
 }

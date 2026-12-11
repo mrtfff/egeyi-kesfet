@@ -8,7 +8,11 @@ export type Category =
   | "art"
   | "sport"
   | "health"
-  | "admin";
+  | "admin"
+  | "myo"
+  | "institute"
+  | "dorm"
+  | "gate";
 
 export interface Quiz {
   question: Record<Lang, string>;
@@ -43,12 +47,49 @@ export interface Discovery {
   count: number;
 }
 
+export interface Friend {
+  id: string;
+  nickname: string;
+  avatarSeed: number;
+  xp: number;
+  badges: number;
+  addedAt: number;
+}
+
+export interface DailyQuests {
+  date: string;
+  questIds: string[];
+}
+
+export interface Gift {
+  id: string;
+  fromId: string;
+  fromName: string;
+  toId?: string;
+  toName?: string;
+  item: GiftItem;
+  createdAt: number;
+}
+
+export type GiftItem = "kahve" | "cicek" | "yildiz" | "kitap";
+
 export interface Memory {
   id: string;
   poiId?: string;
-  kind: "discovery" | "note" | "coop";
+  kind: "discovery" | "note" | "coop" | "gift" | "shared";
   note?: string;
   photo?: string;
+  fromName?: string;
+  createdAt: number;
+}
+
+export interface MemoryShare {
+  id: string;
+  fromId: string;
+  fromName: string;
+  toId?: string;
+  note: string;
+  poiId?: string;
   createdAt: number;
 }
 
@@ -69,6 +110,9 @@ export interface PersistedState {
   discoveries: Record<string, Discovery>;
   memories: Memory[];
   achievements: Record<string, number>;
+  daily: DailyQuests;
+  friends: Friend[];
+  gifts: Gift[];
   settings: Settings;
   createdAt: number;
 }

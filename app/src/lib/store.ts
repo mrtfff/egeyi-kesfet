@@ -1,8 +1,8 @@
 import { create } from "zustand";
 import content from "../data/content.json";
-import type { Content, Lang, Memory, Mode, PersistedState, Poi, Settings, Theme } from "./types";
+import type { Content, Friend, Gift, Lang, Memory, MemoryShare, Mode, PersistedState, Poi, Settings, Theme } from "./types";
 import { clearPersisted, loadPersisted, savePersisted } from "./db";
-import { achievementDefs, levelFromXp } from "./game";
+import { achievementDefs, levelFromXp, pickDailyQuestIds, todayKey } from "./game";
 
 export const POIS: Poi[] = (content as Content).pois;
 export const POI_MAP = new Map(POIS.map((p) => [p.id, p]));
@@ -33,6 +33,9 @@ export function defaultState(): PersistedState {
     discoveries: {},
     memories: [],
     achievements: {},
+    daily: { date: "", questIds: [] },
+    friends: [],
+    gifts: [],
     settings: { theme: "auto", sound: true, reducedMotion: false },
     createdAt: Date.now(),
   };
@@ -50,6 +53,9 @@ export function pickPersisted(s: Store): PersistedState {
     discoveries: s.discoveries,
     memories: s.memories,
     achievements: s.achievements,
+    daily: s.daily,
+    friends: s.friends,
+    gifts: s.gifts,
     settings: s.settings,
     createdAt: s.createdAt,
   };
@@ -84,6 +90,11 @@ interface Store extends PersistedState {
   addMemory: (opts: { note: string; photo?: string }) => void;
   deleteMemory: (id: string) => void;
   evaluateAchievements: () => string[];
+  ensureDailyQuests: () => void;
+  addFriend: (friend: Friend) => boolean;
+  removeFriend: (id: string) => void;
+  redeemGift: (gift: Gift) => boolean;
+  redeemMemoryShare: (share: MemoryShare) => boolean;
   resetAll: () => Promise<void>;
   importState: (raw: unknown) => boolean;
   exportState: () => PersistedState;
@@ -99,6 +110,9 @@ export const useStore = create<Store>()((set, get) => ({
       set({
         ...defaultState(),
         ...saved,
+        daily: saved.daily ?? defaultState().daily,
+        friends: saved.friends ?? [],
+        gifts: saved.gifts ?? [],
         settings: { ...defaultState().settings, ...saved.settings },
         hydrated: true,
       });
@@ -114,6 +128,7 @@ export const useStore = create<Store>()((set, get) => ({
       nickname: nickname.trim() || (lang === "tr" ? "Ege’li" : "Ege local"),
       onboarded: true,
     });
+    get().ensureDailyQuests();
     scheduleSave(get);
   },
 
@@ -216,6 +231,63 @@ export const useStore = create<Store>()((set, get) => ({
     scheduleSave(get);
   },
 
+  ensureDailyQuests: () => {
+    const s = get();
+    const date = todayKey();
+    if (s.daily.date === date && s.daily.questIds.length === 3) return;
+    set({ daily: { date, questIds: pickDailyQuestIds(s, POIS) } });
+    scheduleSave(get);
+  },
+
+  addFriend: (friend) => {
+    const s = get();
+    if (!friend.id || friend.id === s.userId) return false;
+    if (s.friends.some((f) => f.id === friend.id)) return false;
+    set({ friends: [...s.friends, friend] });
+    scheduleSave(get);
+    return true;
+  },
+
+  removeFriend: (id) => {
+    set({ friends: get().friends.filter((f) => f.id !== id) });
+    scheduleSave(get);
+  },
+
+  redeemMemoryShare: (share) => {
+    const s = get();
+    if (share.fromId === s.userId) return false;
+    if (share.toId && share.toId !== s.userId) return false;
+    const id = `shared-${share.id}`;
+    if (s.memories.some((m) => m.id === id)) return false;
+    const mem: Memory = {
+      id,
+      kind: "shared",
+      poiId: share.poiId,
+      note: share.note,
+      fromName: share.fromName,
+      createdAt: Date.now(),
+    };
+    set({ memories: [mem, ...s.memories], xp: s.xp + 15 });
+    get().evaluateAchievements();
+    scheduleSave(get);
+    return true;
+  },
+
+  redeemGift: (gift) => {
+    const s = get();
+    if (gift.toId && gift.toId !== s.userId) return false;
+    if (s.gifts.some((g) => g.id === gift.id)) return false;
+    const mem: Memory = {
+      id: `gift-${gift.id}`,
+      kind: "gift",
+      note: `${gift.fromName} · ${gift.item}`,
+      createdAt: Date.now(),
+    };
+    set({ gifts: [gift, ...s.gifts], memories: [mem, ...s.memories], xp: s.xp + 10 });
+    scheduleSave(get);
+    return true;
+  },
+
   evaluateAchievements: () => {
     const state = get();
     const unlocked = { ...state.achievements };
@@ -247,6 +319,9 @@ export const useStore = create<Store>()((set, get) => ({
     set({
       ...defaultState(),
       ...r,
+      daily: r.daily ?? defaultState().daily,
+      friends: r.friends ?? [],
+      gifts: r.gifts ?? [],
       settings: { ...defaultState().settings, ...(r.settings ?? {}) },
       onboarded: true,
       hydrated: true,

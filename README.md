@@ -12,7 +12,7 @@ Ege Üniversitesi için geliştirilecek uygulama/oyun projelerinde kullanılmak 
 
 Resmî kaynaklardan (2018 kurumsal kimlik kılavuzu ve `egelogo.ege.edu.tr` arşivi) indirilen logolar, renk değerleri, fontlar ve doku; ardından uygulama/oyun bağlamı için token’lara ve kurallara dönüştürüldü.
 
-**Çalışan demo:** `app/` altında Vite + React + MapLibre ile yazılmış, sunucusuz, 27 kampüs duraklı web prototipi.
+**Çalışan demo:** `app/` altında Vite + React + MapLibre ile yazılmış, sunucusuz, 55 kampüs duraklı web prototipi.
 
 ---
 
@@ -42,32 +42,60 @@ Resmî kaynaklardan (2018 kurumsal kimlik kılavuzu ve `egelogo.ege.edu.tr` arş
 cd app
 npm install
 npm run dev      # http://localhost:5173
+npm run build
+npm run preview  # üretim önizleme (http://localhost:4174; telefondan test için bilgisayarın LAN IP'si)
 ```
 
-- **Harita:** gerçek OpenStreetMap verisi, 27 duraklı Bornova kampüsü.
-- **Oyun:** demo/gerçek konum, keşif kartları, quiz, günlük görev, XP, 12 rozet.
-- **Anı defteri:** not + fotoğraf, paylaşılabilir 1080×1350 PNG kart.
+- **Harita:** gerçek OpenStreetMap verisi, 55 duraklı ve ~3.6 km² oyun alanlı Bornova kampüsü (44 noktalı konkav hull, `src/data/campus.ts`).
+- **Takma ad zorunlu:** onboarding’de en az 2 karakter olmadan “Başla” pasif; boş bırakılamaz.
+- **Boş harita:** boş alana dokununca otomatik seçim yok; “Bir durağa dokun” paneli çıkıyor, isteyen “Yakınımdaki durağı bul” ile en yakını açıyor.
+- **Oyun:** demo/gerçek konum, keşif kartları, quiz, XP, 12 rozet.
+- **Günlük görevler:** gün içinde sabit (`daily {date, questIds}`); aynı gün liste değişmiyor, ilerleme 1/3 → 2/3 → 3/3.
+- **Arkadaşlar:** `EGE-XXXX-XXXX` kod ile ekleme, QR gösterme (kendi kartı), kamera ile QR tarama (jsqr, kamera izni), arkadaş listesi, XP liderlik tablosu.
+- **Hediyeler:** 4 hediye (kahve, çiçek, yıldız, kitap), sunucusuz base64url hediye kodu + QR, kod yapıştırıp alma; aynı hediye ikinci kez alınamaz, alınanlar “Gelen hediyeler”de.
+- **Anı defteri:** not + fotoğraf, paylaşılabilir 1080×1350 PNG kart; anıyı kod/QR ile arkadaşa özel veya açık kod olarak gönderme ve “Anı kodu kullan” ile deftere ekleme (“Kime?” bölümünden “Herkes (açık kod)” veya belirli arkadaş seçilir; hedefe özel kodda başkası “Geçersiz kod” görür; “gönderen \<ad\>” etiketi, aynı kod ikinci kez eklenemez, +15 XP).
 - **Sunucusuz:** tüm veri IndexedDB’de; yedek indir/yükle.
 - **TR/EN**, açık/koyu tema, prosedürel ses.
 
-Detay ve test: [`app/README.md`](app/README.md) · Ekranlar: [`docs/gorseller/`](docs/gorseller/)
+### Test
+
+11 Aralık 2026’da web preview (`http://localhost:4174`) üzerinde aşağıdaki scriptler konsol hatasız geçti:
+
+```bash
+cd app
+node scripts/qa.mjs
+node scripts/qa2.mjs
+node scripts/qa3.mjs
+node scripts/qa5.mjs
+node scripts/qa-new.mjs
+node scripts/qa-daily.mjs    # boş panel + görevler 1/3 → 2/3 → 3/3
+node scripts/qa-friends.mjs  # arkadaş + hediye kodu/QR + kamera önizlemesi
+node scripts/qa-memory.mjs   # 170 karakter kod + “gönderen Ada” + tekrar reddi
+node scripts/qa-memory-target.mjs # 3 karakter (Ada/Bora/Cem, ayrı oturumlar): hedef chip listesi ["Herkes (açık kod)", "Bora", "Cem"]; hedefe özel kod 191 karakter + QR; hedef olmayan C: 0 anı + “Geçersiz kod”; hedef B: 1 anı + “gönderen Ada”, ikinci denemede 1 anı + hata; “Herkes” koduyla C: 1 anı; konsol hataları 0
+```
+
+`qa-coords` yalnızca teknopark ve hastane için bina katmanı uyarısı veriyor (bilinçli kabul edildi). Detay: [`docs/TEST-RAPORU.md`](docs/TEST-RAPORU.md) · Manuel liste: [`docs/WEB-TEST.md`](docs/WEB-TEST.md)
+
+Detay ve test: [`app/README.md`](app/README.md) · Koordinat denetimi: [`docs/KOORDINAT-DENETIMI.md`](docs/KOORDINAT-DENETIMI.md) · Ekranlar: [`docs/gorseller/`](docs/gorseller/)
 
 ![Harita](docs/gorseller/harita.png)
 
 ### Android APK
 
-Hazır APK: **`build/egeyi-kesfet-demo.apk`** (9,1 MB, debug imzalı)
+> **Not:** Yeni APK **v2 derlendi ve emülatörde (Android 14) doğrulandı**. Eski `build/egeyi-kesfet-demo.apk` v1’dir (27 durak, marker bug) ve **kullanılmamalı**. `AndroidManifest`’te CAMERA izni var; v2, güncel web içeriğini (arkadaş seçimli anı paylaşımı dahil) içeriyor.
+
+Hazır APK: **`build/egeyi-kesfet-v2.apk`** (6,2 MB / 6.513.255 bayt, debug imzalı)
 
 ```bash
-adb install build/egeyi-kesfet-demo.apk
+adb install build/egeyi-kesfet-v2.apk
 ```
 
 | Alan | Değer |
 |---|---|
 | Paket | `tr.edu.ege.kesfet` |
-| Sürüm | 1.0 (1) |
+| Sürüm | 1.1 (2) |
 | minSdk / targetSdk | 23 / 35 |
-| SHA-256 | `01260f5451bc413d795cdbbe6581bf9cea913e1beaf1a2351dab7c92a72b1373` |
+| SHA-256 | `f1f90c0d0c6e8b9f69b9a133e6f59cb34108e71fd93ee47104095f1eedf241d4` |
 
 Test raporu: [`docs/TEST-RAPORU.md`](docs/TEST-RAPORU.md) · APK ekranları: [`docs/gorseller/`](docs/gorseller/)
 
@@ -78,7 +106,7 @@ Test raporu: [`docs/TEST-RAPORU.md`](docs/TEST-RAPORU.md) · APK ekranları: [`d
 | Ne? | Nerede? |
 |---|---|
 | Web demosu (güncel) | <https://mrtfff.github.io/egeyi-kesfet/> |
-| Android APK | [Son sürüm](https://github.com/mrtfff/egeyi-kesfet/releases/latest) · [`build/egeyi-kesfet-demo.apk`](build/egeyi-kesfet-demo.apk) |
+| Android APK | [Son sürüm](https://github.com/mrtfff/egeyi-kesfet/releases/latest) · [`build/egeyi-kesfet-v2.apk`](build/egeyi-kesfet-v2.apk) |
 | Sürüm notları | [`CHANGELOG.md`](CHANGELOG.md) |
 | Tüm sürümler | <https://github.com/mrtfff/egeyi-kesfet/releases> |
 
@@ -98,6 +126,10 @@ sha256sum -c build/SHA256SUMS
 |---|---|---|
 | ![Masaüstü](docs/gorseller/masaustu.png) | ![Koyu tema](docs/gorseller/harita-koyu.png) | ![Profil](docs/gorseller/profil.png) |
 
+| Koleksiyon (55 durak) | Yüksekokul filtresi |
+|---|---|
+| ![Koleksiyon](docs/gorseller/koleksiyon.png) | ![Yüksekokul filtresi](docs/gorseller/yuksekokul-filtresi.png) |
+
 ---
 
 ## Oyun konsepti
@@ -106,7 +138,7 @@ Bu kit, **“Ege’yi Keşfet”** adlı konum tabanlı keşif oyununun marka ve
 
 - **Amaç:** kullanıcının Ege’yi tanıması ve sevmesi; puan değil bağ.
 - **Mekanik:** gerçek kampüste keşif (opsiyonel), demo modu, anı defteri, rozetler.
-- **Sunucu yok:** kimlik, arkadaşlık ve hediyeler cihazlar arası QR paketleriyle.
+- **Sunucu yok:** kimlik, arkadaşlık, hediyeler ve anı paylaşımı cihazlar arası kod/QR paketleriyle.
 - **Detay:** [`docs/OYUN-KONSEPTI.md`](docs/OYUN-KONSEPTI.md) · [`docs/TEKNIK-MIMARI.md`](docs/TEKNIK-MIMARI.md) · [`docs/KARARLAR.md`](docs/KARARLAR.md)
 
 ---
@@ -135,11 +167,13 @@ Bu kit, **“Ege’yi Keşfet”** adlı konum tabanlı keşif oyununun marka ve
 │   ├── OYUN-KONSEPTI.md       ← oyun konsepti (v1.0)
 │   ├── TEKNIK-MIMARI.md       ← sunucusuz teknik mimari
 │   ├── KARARLAR.md            ← 30 sorunun karar günlüğü
+│   ├── KOORDINAT-DENETIMI.md  ← 55 POI + kampüs alanı denetimi
 │   ├── TEST-RAPORU.md         ← web + APK test sonuçları
 │   └── gorseller/             ← demo ekran görüntüleri
 │
 ├── build/
-│   ├── egeyi-kesfet-demo.apk  ← kurulabilir Android demosu
+│   ├── egeyi-kesfet-v2.apk    ← kurulabilir Android demosu (v2, 1.1)
+│   ├── egeyi-kesfet-demo.apk  ← eski v1 (kullanılmamalı)
 │   ├── SHA256SUMS             ← APK bütünlük özeti
 │   └── README.md              ← APK kurulum/derleme notları
 │

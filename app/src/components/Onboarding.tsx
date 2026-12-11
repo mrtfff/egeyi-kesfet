@@ -13,8 +13,10 @@ export function Onboarding() {
   const t = (key: TranslationKey) => translate(lang, key);
   const [mode, setMode] = useState<Mode>("demo");
   const [nick, setNick] = useState("");
+  const canBegin = nick.trim().length >= 2;
 
   const begin = () => {
+    if (!canBegin) return;
     unlockAudio();
     setSoundEnabled(true);
     finish({ lang, mode, nickname: nick });
@@ -122,7 +124,13 @@ export function Onboarding() {
                   maxLength={24}
                   onChange={(e) => setNick(e.target.value)}
                   placeholder={t("nickPlaceholder")}
+                  autoComplete="nickname"
                 />
+                {!canBegin && (
+                  <p style={{ margin: "8px 2px 0", fontSize: 12, color: "#f3b0b0" }}>
+                    {t("nickRequired")}
+                  </p>
+                )}
               </div>
             </>
           )}
@@ -145,7 +153,7 @@ export function Onboarding() {
                 {t("next")}
               </button>
             ) : (
-              <button className="btn" style={{ flex: 1 }} onClick={begin}>
+              <button className="btn" style={{ flex: 1 }} onClick={begin} disabled={!canBegin}>
                 {t("begin")}
               </button>
             )}

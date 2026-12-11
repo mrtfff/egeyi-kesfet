@@ -398,7 +398,7 @@ Sezon içerikleri de yerel JSON; sunucu gerekmez.
 
 | Faz | Durum | Çıktı |
 |---|---|---|
-| **P0 — İçerik ve veri** | ✅ | 27 POI, 27 quiz, TR/EN, kaynak listesi, kampüs alanı |
+| **P0 — İçerik ve veri** | ✅ | 55 POI, 55 quiz, TR/EN, kaynak listesi, kampüs alanı |
 | **P1 — Web prototipi** | ✅ | Harita, demo modu, keşif, anı defteri, rozet, yerel kayıt |
 | **P2 — Gerçek konum** | ✅ | GPS, doğruluk/yarıçap, gece modu, paylaşım kartı |
 | **P3 — Sosyal** | ◐ | Kimlik + QR gösterimi var; QR okuma/hediye/arkadaş tablosu yok |
@@ -406,7 +406,7 @@ Sezon içerikleri de yerel JSON; sunucu gerekmez.
 
 Çalışan demo: `app/` · kurulum `app/README.md`.
 
-**Demo eşiği karşılandı:** tarayıcıda açılır, harita gelir, 27 durak keşfedilebilir, anı kaydedilir, kart paylaşılır.
+**Demo eşiği karşılandı:** tarayıcıda açılır, harita gelir, 55 durak keşfedilebilir, anı kaydedilir, kart paylaşılır.
 
 ---
 

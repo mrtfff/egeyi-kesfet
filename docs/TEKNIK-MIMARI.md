@@ -438,7 +438,7 @@ src/
 |---|---|
 | Vite + React + TS | ✅ `app/` |
 | MapLibre + OpenFreeMap | ✅ (çevrimdışı değil) |
-| 27 POI + quiz + kaynak | ✅ `app/src/data/content.json` |
+| 55 POI + quiz + kaynak | ✅ `app/src/data/content.json` |
 | Demo modu / gerçek konum | ✅ |
 | Dexie kalıcılık | ✅ tek `kv` kaydı |
 | XP, seviye, rozet, günlük görev | ✅ |
@@ -458,7 +458,8 @@ src/
 - **Kampüs alanı:** POI’lerin dışbükey zarfı (convex hull) — resmî sınır değil, oyun alanı göstergesi.
 - **Depolama:** Dexie `kv` tablosunda tek state kaydı; hedef şema (keşif/anı/arkadaş tabloları) henüz ayrıştırılmadı.
 - **Kimlik:** demo şimdilik rastgele `EGE-XXXX-XXXX` üretiyor; ECDSA anahtar çifti sonraki faz.
-- **İçerik:** 27 durak, 27 quiz; metinler temkinli ve kaynaklı, yayın öncesi birim onayı gerekli.
+- **İçerik:** 55 durak, 55 quiz; metinler temkinli ve kaynaklı, yayın öncesi birim onayı gerekli.
+- **Marker hizası:** marker elemanı `position:absolute` olmalı; `position:relative` + `transform` geçişi zoom sırasında kaymaya yol açıyordu. Ayrıca 55 pin için ekranda çakışanlar gizlenir (declutter); yakınlaştırınca açılır.
 
 ### Android paketleme notları
 

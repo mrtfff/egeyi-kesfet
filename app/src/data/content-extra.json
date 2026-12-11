@@ -1,0 +1,1068 @@
+{
+  "pois": [
+    {
+      "id": "guzel-sanatlar",
+      "lat": 38.457698,
+      "lng": 27.225398,
+      "category": "faculty",
+      "radius": 30,
+      "indoor": false,
+      "name": { "tr": "Güzel Sanatlar Fakültesi", "en": "Faculty of Fine Arts" },
+      "story": {
+        "tr": "Resim, heykel ve sahne sanatları aynı çatı altında buluşuyor. Koridorlarda sergi afişleri, atölyelerde yarım kalmış işler görebilirsin.",
+        "en": "Painting, sculpture and performing arts meet under one roof. You may see exhibition posters in the corridors and works in progress in the studios."
+      },
+      "fact": {
+        "tr": "Fakülte, görsel ve sahne sanatlarının farklı dallarında eğitim verir.",
+        "en": "The faculty teaches across several branches of visual and performing arts."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.457698&mlon=27.225398#map=19/38.457698/27.225398"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Güzel Sanatlar Fakültesi'nde hangi alanlar öne çıkar?",
+          "en": "Which fields stand out at the Faculty of Fine Arts?"
+        },
+        "options": [
+          { "tr": "Resim, heykel ve sahne sanatları", "en": "Painting, sculpture and performing arts" },
+          { "tr": "Tıp ve cerrahi", "en": "Medicine and surgery" },
+          { "tr": "Ziraat ve gıda", "en": "Agriculture and food" },
+          { "tr": "Gemi yönetimi", "en": "Ship management" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Fakülte, adından da anlaşılacağı gibi güzel sanatların farklı dallarına odaklanır.",
+          "en": "As the name suggests, the faculty focuses on the different branches of fine arts."
+        }
+      }
+    },
+    {
+      "id": "birgivi",
+      "lat": 38.457379,
+      "lng": 27.215414,
+      "category": "faculty",
+      "radius": 30,
+      "indoor": false,
+      "name": { "tr": "Birgivî İslami İlimler Fakültesi", "en": "Birgivi Faculty of Islamic Sciences" },
+      "story": {
+        "tr": "İslami ilimler alanındaki dersler bu binada yapılıyor. Sessiz avlusu, ders aralarında kitap okumak için sakin bir köşe.",
+        "en": "Classes in Islamic sciences are held in this building. Its quiet courtyard is a calm corner for reading between lessons."
+      },
+      "fact": {
+        "tr": "Fakülte, İslami ilimler alanında lisans eğitimi sunar.",
+        "en": "The faculty offers undergraduate education in Islamic sciences."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.457379&mlon=27.215414#map=19/38.457379/27.215414"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Birgivî İslami İlimler Fakültesi'nde ağırlıklı olarak hangi alan okutulur?",
+          "en": "Which field is mainly taught at the Birgivi Faculty of Islamic Sciences?"
+        },
+        "options": [
+          { "tr": "İslami ilimler", "en": "Islamic sciences" },
+          { "tr": "Deniz biyolojisi", "en": "Marine biology" },
+          { "tr": "Mimarlık", "en": "Architecture" },
+          { "tr": "Havacılık", "en": "Aviation" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Fakültenin adı ve programları İslami ilimler alanına işaret eder.",
+          "en": "The faculty's name and programmes point to the field of Islamic sciences."
+        }
+      }
+    },
+    {
+      "id": "ege-myo",
+      "lat": 38.451239,
+      "lng": 27.229709,
+      "category": "myo",
+      "radius": 30,
+      "indoor": true,
+      "name": { "tr": "Ege Meslek Yüksekokulu", "en": "Ege Vocational School" },
+      "story": {
+        "tr": "Kampüsün ortasında, uygulamalı programlarıyla öne çıkan bir meslek yüksekokulu. Derslikler ve atölyeler gün boyu öğrencilerle dolu.",
+        "en": "A vocational school in the middle of campus, known for its hands-on programmes. Classrooms and workshops are busy with students all day."
+      },
+      "fact": {
+        "tr": "Meslek yüksekokulları, uygulamalı ön lisans programları sunar.",
+        "en": "Vocational schools offer applied associate-degree programmes."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.451239&mlon=27.229709#map=19/38.451239/27.229709"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Meslek yüksekokullarının eğitimi nasıldır?",
+          "en": "What is education at a vocational school like?"
+        },
+        "options": [
+          { "tr": "Uygulamalı ve ön lisans düzeyinde", "en": "Applied and at associate-degree level" },
+          { "tr": "Sadece teorik ve doktora düzeyinde", "en": "Purely theoretical and at doctoral level" },
+          { "tr": "Yalnızca uzaktan", "en": "Distance learning only" },
+          { "tr": "Lise düzeyinde", "en": "At high-school level" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Meslek yüksekokulları, iş hayatına dönük uygulamalı ön lisans eğitimi verir.",
+          "en": "Vocational schools provide applied associate-degree education aimed at working life."
+        }
+      }
+    },
+    {
+      "id": "emel-akin",
+      "lat": 38.452438,
+      "lng": 27.234878,
+      "category": "myo",
+      "radius": 30,
+      "indoor": true,
+      "name": { "tr": "Emel Akın Meslek Yüksekokulu", "en": "Emel Akın Vocational School" },
+      "story": {
+        "tr": "Uygulamalı ön lisans programlarıyla öğrencileri iş hayatına hazırlayan bir yüksekokul. Atölyelerde yapılan işler zaman zaman koridorlarda sergileniyor.",
+        "en": "A vocational school that prepares students for working life through applied associate-degree programmes. Workshop pieces are sometimes displayed in the corridors."
+      },
+      "fact": {
+        "tr": "Okul, öğrencileri mesleğe hazırlayan uygulamalı ön lisans programları yürütür.",
+        "en": "The school runs applied associate-degree programmes that prepare students for a profession."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.452438&mlon=27.234878#map=19/38.452438/27.234878"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Emel Akın Meslek Yüksekokulu hangi düzeyde eğitim verir?",
+          "en": "At what level does Emel Akın Vocational School teach?"
+        },
+        "options": [
+          { "tr": "Ön lisans", "en": "Associate degree" },
+          { "tr": "Doktora", "en": "Doctorate" },
+          { "tr": "Lise", "en": "High school" },
+          { "tr": "Yüksek lisans", "en": "Master's degree" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Meslek yüksekokulları ön lisans düzeyinde eğitim verir.",
+          "en": "Vocational schools provide education at associate-degree level."
+        }
+      }
+    },
+    {
+      "id": "ataturk-saglik-myo",
+      "lat": 38.457116,
+      "lng": 27.213515,
+      "category": "myo",
+      "radius": 30,
+      "indoor": true,
+      "name": { "tr": "Atatürk Sağlık Hizmetleri MYO", "en": "Atatürk Health Services Vocational School" },
+      "story": {
+        "tr": "Sağlık alanında ara eleman yetiştiren programlar burada yürütülüyor. Hastaneye yakın konumu, uygulama derslerine erişimi kolaylaştırıyor.",
+        "en": "Programmes that train health support staff are run here. Its location near the hospital makes practical classes easier to reach."
+      },
+      "fact": {
+        "tr": "Yüksekokul, sağlık hizmetleri alanında ön lisans programları sunar.",
+        "en": "The school offers associate-degree programmes in health services."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.457116&mlon=27.213515#map=19/38.457116/27.213515"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Atatürk Sağlık Hizmetleri MYO hangi alanda öğrenci yetiştirir?",
+          "en": "In which field does Atatürk Health Services Vocational School train students?"
+        },
+        "options": [
+          { "tr": "Sağlık hizmetleri", "en": "Health services" },
+          { "tr": "Madencilik", "en": "Mining" },
+          { "tr": "Hukuk", "en": "Law" },
+          { "tr": "Gastronomi", "en": "Gastronomy" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Okulun adı ve programları sağlık hizmetleri alanına işaret eder.",
+          "en": "The school's name and programmes point to the field of health services."
+        }
+      }
+    },
+    {
+      "id": "moda-tasarim",
+      "lat": 38.45315,
+      "lng": 27.212047,
+      "category": "myo",
+      "radius": 30,
+      "indoor": true,
+      "name": { "tr": "Moda ve Tasarım Yüksekokulu", "en": "School of Fashion and Design" },
+      "story": {
+        "tr": "Moda ve tasarım öğrencileri koleksiyonlarını burada hazırlıyor. Atölyelerde kumaş, eskiz ve maketler bir arada.",
+        "en": "Fashion and design students prepare their collections here. Fabric, sketches and models share the same studios."
+      },
+      "fact": {
+        "tr": "Yüksekokul, moda ve tasarım alanında eğitim verir.",
+        "en": "The school teaches fashion and design."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.45315&mlon=27.212047#map=19/38.45315/27.212047"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Moda ve Tasarım Yüksekokulu'nda en çok hangi malzemelerle çalışılır?",
+          "en": "Which materials are used most at the School of Fashion and Design?"
+        },
+        "options": [
+          { "tr": "Kumaş ve eskiz", "en": "Fabric and sketches" },
+          { "tr": "Ameliyat aletleri", "en": "Surgical instruments" },
+          { "tr": "Torna tezgâhı", "en": "Lathes" },
+          { "tr": "Mikroskop", "en": "Microscopes" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Moda tasarımı eğitimi kumaş, çizim ve maket çalışmalarına dayanır.",
+          "en": "Fashion design education is built on fabric, drawing and model-making."
+        }
+      }
+    },
+    {
+      "id": "yabanci-diller",
+      "lat": 38.456505,
+      "lng": 27.227807,
+      "category": "myo",
+      "radius": 30,
+      "indoor": true,
+      "name": { "tr": "Yabancı Diller Yüksekokulu", "en": "School of Foreign Languages" },
+      "story": {
+        "tr": "Yabancı dil hazırlık sınıfları bu binada yürüyor. Konuşma pratiği için kulüplere ve dil etkinliklerine göz atabilirsin.",
+        "en": "Foreign language preparatory classes are held in this building. For speaking practice, take a look at the clubs and language events."
+      },
+      "fact": {
+        "tr": "Yüksekokul, öğrencilere yabancı dil hazırlık eğitimi verir.",
+        "en": "The school provides foreign language preparatory education to students."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.456505&mlon=27.227807#map=19/38.456505/27.227807"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Yabancı Diller Yüksekokulu'nun temel işlevi nedir?",
+          "en": "What is the main function of the School of Foreign Languages?"
+        },
+        "options": [
+          { "tr": "Yabancı dil hazırlık eğitimi", "en": "Foreign language preparatory education" },
+          { "tr": "Diş tedavisi", "en": "Dental treatment" },
+          { "tr": "Spor antrenmanı", "en": "Sports training" },
+          { "tr": "Tarımsal üretim", "en": "Agricultural production" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Yüksekokul, öğrencileri yabancı dilde eğitime hazırlamak için kurulmuştur.",
+          "en": "The school exists to prepare students for education in a foreign language."
+        }
+      }
+    },
+    {
+      "id": "fen-enst",
+      "lat": 38.454256,
+      "lng": 27.226764,
+      "category": "institute",
+      "radius": 30,
+      "indoor": true,
+      "name": { "tr": "Fen Bilimleri Enstitüsü", "en": "Institute of Natural and Applied Sciences" },
+      "story": {
+        "tr": "Fen ve mühendislik alanlarındaki lisansüstü süreçler burada koordine ediliyor. Danışman görüşmeleri için sakin bir kat bulmak mümkün.",
+        "en": "Graduate processes in science and engineering are coordinated here. It is possible to find a quiet floor for meetings with your supervisor."
+      },
+      "fact": {
+        "tr": "Enstitü, fen ve mühendislik alanlarında lisansüstü programları yürütür.",
+        "en": "The institute runs graduate programmes in science and engineering."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.454256&mlon=27.226764#map=19/38.454256/27.226764"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Fen Bilimleri Enstitüsü hangi düzeyde eğitim koordine eder?",
+          "en": "At what level does the Institute of Natural and Applied Sciences coordinate education?"
+        },
+        "options": [
+          { "tr": "Lisansüstü", "en": "Graduate" },
+          { "tr": "İlkokul", "en": "Primary school" },
+          { "tr": "Lise", "en": "High school" },
+          { "tr": "Ön lisans", "en": "Associate degree" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Enstitüler yüksek lisans ve doktora programlarını yürütür.",
+          "en": "Institutes run master's and doctoral programmes."
+        }
+      }
+    },
+    {
+      "id": "sosyal-enst",
+      "lat": 38.457808,
+      "lng": 27.21917,
+      "category": "institute",
+      "radius": 30,
+      "indoor": true,
+      "name": { "tr": "Sosyal Bilimler Enstitüsü", "en": "Institute of Social Sciences" },
+      "story": {
+        "tr": "Sosyal bilimlerde yüksek lisans ve doktora yapanların yolu buraya düşüyor. Başvuru dönemlerinde koridorlar epey hareketli oluyor.",
+        "en": "Those doing master's and doctoral work in social sciences end up here. During application periods the corridors get quite busy."
+      },
+      "fact": {
+        "tr": "Enstitü, sosyal bilimler alanındaki lisansüstü programları yürütür.",
+        "en": "The institute runs graduate programmes in the social sciences."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.457808&mlon=27.21917#map=19/38.457808/27.21917"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Sosyal Bilimler Enstitüsü hangi alanda programlar yürütür?",
+          "en": "In which field does the Institute of Social Sciences run programmes?"
+        },
+        "options": [
+          { "tr": "Sosyal bilimler", "en": "Social sciences" },
+          { "tr": "Nükleer fizik", "en": "Nuclear physics" },
+          { "tr": "Diş hekimliği", "en": "Dentistry" },
+          { "tr": "Gemi inşası", "en": "Shipbuilding" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Enstitünün adı, sosyal bilimler alanındaki lisansüstü çalışmalara işaret eder.",
+          "en": "The institute's name points to graduate work in the social sciences."
+        }
+      }
+    },
+    {
+      "id": "nukleer-enst",
+      "lat": 38.4568,
+      "lng": 27.220304,
+      "category": "institute",
+      "radius": 30,
+      "indoor": true,
+      "name": { "tr": "Nükleer Bilimler Enstitüsü", "en": "Institute of Nuclear Sciences" },
+      "story": {
+        "tr": "Nükleer bilimler alanında lisansüstü çalışmalar yürütülen bu enstitü, kampüsün daha sakin bir köşesinde yer alıyor. Laboratuvar odaklı araştırmalar burada öne çıkıyor.",
+        "en": "This institute, where graduate work in nuclear sciences is carried out, sits in a quieter corner of campus. Laboratory-based research stands out here."
+      },
+      "fact": {
+        "tr": "Enstitü, nükleer bilimler alanında lisansüstü eğitim ve araştırma yapar.",
+        "en": "The institute conducts graduate education and research in nuclear sciences."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.4568&mlon=27.220304#map=19/38.4568/27.220304"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Nükleer Bilimler Enstitüsü hangi alanda çalışır?",
+          "en": "In which field does the Institute of Nuclear Sciences work?"
+        },
+        "options": [
+          { "tr": "Nükleer bilimler", "en": "Nuclear sciences" },
+          { "tr": "Moda tasarımı", "en": "Fashion design" },
+          { "tr": "İlahiyat", "en": "Theology" },
+          { "tr": "Turizm", "en": "Tourism" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Enstitü, adındaki gibi nükleer bilimler alanına odaklanır.",
+          "en": "As its name suggests, the institute focuses on nuclear sciences."
+        }
+      }
+    },
+    {
+      "id": "turk-dunyasi-enst",
+      "lat": 38.457843,
+      "lng": 27.219533,
+      "category": "institute",
+      "radius": 30,
+      "indoor": true,
+      "name": { "tr": "Türk Dünyası Araştırmaları Enstitüsü", "en": "Institute of Turkic World Studies" },
+      "story": {
+        "tr": "Türk dünyasının dili, tarihi ve kültürü üzerine araştırmalar burada yapılıyor. Konferans ve seminer duyurularını takip etmeye değer.",
+        "en": "Research on the language, history and culture of the Turkic world is carried out here. The conference and seminar announcements are worth following."
+      },
+      "fact": {
+        "tr": "Enstitü, Türk dünyası üzerine disiplinler arası araştırmalar yürütür.",
+        "en": "The institute conducts interdisciplinary research on the Turkic world."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.457843&mlon=27.219533#map=19/38.457843/27.219533"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Türk Dünyası Araştırmaları Enstitüsü neyi inceler?",
+          "en": "What does the Institute of Turkic World Studies examine?"
+        },
+        "options": [
+          { "tr": "Türk dünyasının dili, tarihi ve kültürü", "en": "The language, history and culture of the Turkic world" },
+          { "tr": "Deniz canlıları", "en": "Marine life" },
+          { "tr": "Nükleer fizik", "en": "Nuclear physics" },
+          { "tr": "Moda endüstrisi", "en": "The fashion industry" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Enstitünün çalışma alanı, adındaki Türk dünyası vurgusuyla örtüşür.",
+          "en": "The institute's field of work matches the emphasis on the Turkic world in its name."
+        }
+      }
+    },
+    {
+      "id": "madde-enst",
+      "lat": 38.45735,
+      "lng": 27.213299,
+      "category": "institute",
+      "radius": 30,
+      "indoor": true,
+      "name": { "tr": "Madde Bağımlılığı, Toksikoloji ve İlaç Bilimleri Enstitüsü", "en": "Institute of Substance Addiction, Toxicology and Pharmaceutical Sciences" },
+      "story": {
+        "tr": "Bağımlılık, toksikoloji ve ilaç bilimleri üzerine lisansüstü çalışmalar burada yürüyor. Uzun adı, kapsamının genişliğini de anlatıyor.",
+        "en": "Graduate studies in addiction, toxicology and pharmaceutical sciences are conducted here. Its long name reflects the breadth of its scope."
+      },
+      "fact": {
+        "tr": "Enstitü, bağımlılık ve ilaç bilimleri alanında lisansüstü eğitim verir.",
+        "en": "The institute offers graduate education in addiction and pharmaceutical sciences."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.45735&mlon=27.213299#map=19/38.45735/27.213299"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Enstitünün çalışma alanları arasında hangisi vardır?",
+          "en": "Which of these is among the institute's fields of work?"
+        },
+        "options": [
+          { "tr": "Toksikoloji ve ilaç bilimleri", "en": "Toxicology and pharmaceutical sciences" },
+          { "tr": "Gemi inşası", "en": "Shipbuilding" },
+          { "tr": "Moda tasarımı", "en": "Fashion design" },
+          { "tr": "Havacılık", "en": "Aviation" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Enstitünün adı, toksikoloji ve ilaç bilimlerini açıkça kapsar.",
+          "en": "The institute's name explicitly includes toxicology and pharmaceutical sciences."
+        }
+      }
+    },
+    {
+      "id": "uluslararasi-bilgisayar-enst",
+      "lat": 38.457348,
+      "lng": 27.214471,
+      "category": "institute",
+      "radius": 30,
+      "indoor": true,
+      "name": { "tr": "Uluslararası Bilgisayar Enstitüsü", "en": "International Computer Institute" },
+      "story": {
+        "tr": "Bilgisayar bilimleri alanında lisansüstü programlar sunan enstitü, kampüsün teknoloji odaklı birimlerinden biri. Ders ve başvuru takvimini önceden kontrol etmekte fayda var.",
+        "en": "Offering graduate programmes in computer science, this institute is one of campus's technology-focused units. It is worth checking the course and application calendar in advance."
+      },
+      "fact": {
+        "tr": "Enstitü, bilgisayar bilimleri alanında yüksek lisans ve doktora programları sunar.",
+        "en": "The institute offers master's and doctoral programmes in computer science."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.457348&mlon=27.214471#map=19/38.457348/27.214471"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Uluslararası Bilgisayar Enstitüsü hangi alanda program sunar?",
+          "en": "In which field does the International Computer Institute offer programmes?"
+        },
+        "options": [
+          { "tr": "Bilgisayar bilimleri", "en": "Computer science" },
+          { "tr": "Ziraat", "en": "Agriculture" },
+          { "tr": "İlahiyat", "en": "Theology" },
+          { "tr": "Hemşirelik", "en": "Nursing" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Enstitü, adındaki bilgisayar vurgusuyla teknoloji alanına odaklanır.",
+          "en": "The institute focuses on technology, as the word computer in its name suggests."
+        }
+      }
+    },
+    {
+      "id": "gunes-enst",
+      "lat": 38.463875,
+      "lng": 27.239191,
+      "category": "institute",
+      "radius": 30,
+      "indoor": true,
+      "name": { "tr": "Güneş Enerjisi Enstitüsü", "en": "Solar Energy Institute" },
+      "story": {
+        "tr": "Güneş enerjisi ve yenilenebilir enerji üzerine araştırmalar burada yürüyor. Kampüsün kuzeydoğusunda, daha sakin bir konumda yer alıyor.",
+        "en": "Research on solar and renewable energy is carried out here. It sits in a quieter spot in the north-east of campus."
+      },
+      "fact": {
+        "tr": "Enstitü, güneş enerjisi ve ilgili alanlarda lisansüstü araştırma yapar.",
+        "en": "The institute conducts graduate research in solar energy and related fields."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.463875&mlon=27.239191#map=19/38.463875/27.239191"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Güneş Enerjisi Enstitüsü hangi alanda çalışır?",
+          "en": "In which field does the Solar Energy Institute work?"
+        },
+        "options": [
+          { "tr": "Yenilenebilir enerji", "en": "Renewable energy" },
+          { "tr": "Diş sağlığı", "en": "Dental health" },
+          { "tr": "Hukuk", "en": "Law" },
+          { "tr": "Tekstil", "en": "Textiles" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Enstitü, adındaki güneş enerjisi odağıyla yenilenebilir enerji alanına yönelir.",
+          "en": "With its focus on solar energy, the institute works in the renewable energy field."
+        }
+      }
+    },
+    {
+      "id": "ege-yurt",
+      "lat": 38.452395,
+      "lng": 27.215012,
+      "category": "dorm",
+      "radius": 40,
+      "indoor": true,
+      "name": { "tr": "Ege Yurtları", "en": "Ege Dormitories" },
+      "story": {
+        "tr": "Kampüste kalan öğrencilerin ortak yaşam alanı. Akşam saatlerinde kantin ve çamaşırhane çevresi en hareketli yerler oluyor.",
+        "en": "The shared living space for students staying on campus. In the evening, the area around the canteen and laundry is the liveliest."
+      },
+      "fact": {
+        "tr": "Öğrenci yurtları, barınma ve temel sosyal ihtiyaçları bir arada sunar.",
+        "en": "Student dormitories provide accommodation together with basic social needs."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.452395&mlon=27.215012#map=19/38.452395/27.215012"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Öğrenci yurtlarının temel işlevi nedir?",
+          "en": "What is the main function of student dormitories?"
+        },
+        "options": [
+          { "tr": "Barınma", "en": "Accommodation" },
+          { "tr": "Ders verme", "en": "Teaching classes" },
+          { "tr": "Ameliyat", "en": "Surgery" },
+          { "tr": "Spor müsabakası", "en": "Sports competitions" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Yurtlar, öğrencilere kampüs içinde barınma imkânı sağlar.",
+          "en": "Dormitories provide students with accommodation on campus."
+        }
+      }
+    },
+    {
+      "id": "metro",
+      "lat": 38.459656,
+      "lng": 27.228772,
+      "category": "gate",
+      "radius": 25,
+      "indoor": false,
+      "name": { "tr": "Ege Üniversitesi Metro İstasyonu", "en": "Ege University Metro Station" },
+      "story": {
+        "tr": "Kampüse metroyla gelenlerin ilk durağı burası. Sabah saatlerinde kalabalık olsa da şehir merkezine ulaşım oldukça pratik.",
+        "en": "This is the first stop for those arriving on campus by metro. It gets crowded in the morning, but reaching the city centre is quite practical."
+      },
+      "fact": {
+        "tr": "İstasyon, kampüsü kentin metro ağına bağlayan bir ulaşım noktasıdır.",
+        "en": "The station is a transport point connecting campus to the city's metro network."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.459656&mlon=27.228772#map=19/38.459656/27.228772"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Ege Üniversitesi Metro İstasyonu kampüse ne sağlar?",
+          "en": "What does Ege University Metro Station provide for campus?"
+        },
+        "options": [
+          { "tr": "Şehirle ulaşım bağlantısı", "en": "A transport connection to the city" },
+          { "tr": "Yemek hizmeti", "en": "Food service" },
+          { "tr": "Derslik", "en": "Classrooms" },
+          { "tr": "Laboratuvar", "en": "Laboratories" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Metro istasyonu, kampüsü kent merkezine ve metro hattına bağlar.",
+          "en": "The metro station links campus to the city centre and the metro line."
+        }
+      }
+    },
+    {
+      "id": "kampussondurak",
+      "lat": 38.460201,
+      "lng": 27.234851,
+      "category": "gate",
+      "radius": 25,
+      "indoor": false,
+      "name": { "tr": "Kampüs Son Durağı", "en": "Campus Terminus" },
+      "story": {
+        "tr": "Otobüs ve minibüs hatlarının kampüsteki son noktası. Derse yetişmeye çalışırken hattın nereden kalktığını önceden öğrenmek işini kolaylaştırır.",
+        "en": "The last stop for bus and minibus lines on campus. When you are rushing to class, learning where your line departs in advance makes things easier."
+      },
+      "fact": {
+        "tr": "Son durak, kampüs içi ve şehir içi toplu taşıma hatlarının buluştuğu noktadır.",
+        "en": "The terminus is where campus and city public transport lines meet."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.460201&mlon=27.234851#map=19/38.460201/27.234851"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Kampüs Son Durağı ne işe yarar?",
+          "en": "What is the Campus Terminus used for?"
+        },
+        "options": [
+          { "tr": "Toplu taşıma hatlarının kampüsteki son noktasıdır", "en": "It is the final stop of public transport lines on campus" },
+          { "tr": "Yemek dağıtımı yapılır", "en": "It distributes meals" },
+          { "tr": "Kütüphane olarak kullanılır", "en": "It is used as a library" },
+          { "tr": "Spor salonudur", "en": "It is a sports hall" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Adından da anlaşılacağı gibi otobüs ve minibüs hatları burada son bulur.",
+          "en": "As the name suggests, bus and minibus lines end here."
+        }
+      }
+    },
+    {
+      "id": "yemekhane-2",
+      "lat": 38.453681,
+      "lng": 27.213033,
+      "category": "food",
+      "radius": 30,
+      "indoor": true,
+      "name": { "tr": "2 Nolu Yemekhane", "en": "Cafeteria No. 2" },
+      "story": {
+        "tr": "Öğle yemeği için kampüsün batı yakasında pratik bir durak. Menüyü önceden kontrol edip kalabalıktan önce gitmek akıllıca.",
+        "en": "A practical stop for lunch on the western side of campus. It is wise to check the menu and go before the crowd."
+      },
+      "fact": {
+        "tr": "Öğrenci yemekhaneleri, günlük menüyle uygun fiyatlı yemek sunar.",
+        "en": "Student cafeterias serve affordable meals with a daily menu."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.453681&mlon=27.213033#map=19/38.453681/27.213033"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Yemekhanede öğle kalabalığından kaçınmak için ne yapılabilir?",
+          "en": "What can you do to avoid the lunch crowd at the cafeteria?"
+        },
+        "options": [
+          { "tr": "Menüyü kontrol edip erken gitmek", "en": "Check the menu and go early" },
+          { "tr": "Akşamı beklemek", "en": "Wait until the evening" },
+          { "tr": "Hiç gitmemek", "en": "Never go" },
+          { "tr": "Sadece hafta sonu gitmek", "en": "Go only at weekends" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Öğle arasının başında gitmek kuyruğu kısaltır.",
+          "en": "Going at the start of the lunch break shortens the queue."
+        }
+      }
+    },
+    {
+      "id": "yemekhane-3",
+      "lat": 38.455018,
+      "lng": 27.22861,
+      "category": "food",
+      "radius": 30,
+      "indoor": true,
+      "name": { "tr": "3 Nolu Öğrenci Yemekhanesi", "en": "Student Cafeteria No. 3" },
+      "story": {
+        "tr": "Dersliklerin yakınında olduğu için öğle arasında hızlıca yemek yemek isteyenlerin tercihi. Yoğun saatlerde sıra biraz uzayabilir.",
+        "en": "A favourite for those who want a quick lunch between classes, as it is close to the lecture halls. At busy hours the queue can get a little long."
+      },
+      "fact": {
+        "tr": "Yemekhane, öğrencilere günlük menüyle hizmet verir.",
+        "en": "The cafeteria serves students with a daily menu."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.455018&mlon=27.22861#map=19/38.455018/27.22861"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "3 Nolu Öğrenci Yemekhanesi'nin avantajı nedir?",
+          "en": "What is the advantage of Student Cafeteria No. 3?"
+        },
+        "options": [
+          { "tr": "Dersliklere yakınlık", "en": "Closeness to lecture halls" },
+          { "tr": "Deniz manzarası", "en": "A sea view" },
+          { "tr": "Yüzme havuzu", "en": "A swimming pool" },
+          { "tr": "Laboratuvar imkânı", "en": "Laboratory facilities" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Yemekhane, dersliklerin bulunduğu bölgeye yakın konumdadır.",
+          "en": "The cafeteria is located close to the area with lecture halls."
+        }
+      }
+    },
+    {
+      "id": "ab-amfi-kafe",
+      "lat": 38.454988,
+      "lng": 27.212807,
+      "category": "food",
+      "radius": 30,
+      "indoor": true,
+      "name": { "tr": "A-B Amfi Kafe", "en": "A-B Amphitheatre Café" },
+      "story": {
+        "tr": "A ve B amfilerinin hemen yanında kahve molası için ideal bir nokta. Ders çıkışı arkadaşlarınla kısa bir mola verebilirsin.",
+        "en": "An ideal spot for a coffee break right next to the A and B amphitheatres. After class you can take a short break with friends."
+      },
+      "fact": {
+        "tr": "Kampüs kafeleri, ders aralarında dinlenme ve buluşma imkânı sunar.",
+        "en": "Campus cafés offer a place to rest and meet between classes."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.454988&mlon=27.212807#map=19/38.454988/27.212807"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "A-B Amfi Kafe en çok ne için tercih edilir?",
+          "en": "What is A-B Amphitheatre Café most preferred for?"
+        },
+        "options": [
+          { "tr": "Ders arası kahve molası", "en": "A coffee break between classes" },
+          { "tr": "Ameliyat", "en": "Surgery" },
+          { "tr": "Yüzme dersi", "en": "Swimming lessons" },
+          { "tr": "Kütüphane ödünç işlemi", "en": "Library lending" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Kafe, amfilerin yanında kısa molalar için tasarlanmış bir alandır.",
+          "en": "The café is a space designed for short breaks next to the amphitheatres."
+        }
+      }
+    },
+    {
+      "id": "egitim-spor-kafe",
+      "lat": 38.458434,
+      "lng": 27.222798,
+      "category": "food",
+      "radius": 30,
+      "indoor": true,
+      "name": { "tr": "Eğitim & Spor Cafe", "en": "Education & Sports Café" },
+      "story": {
+        "tr": "Eğitim ve spor birimlerinin arasında konumlanan bu kafe, iki binanın öğrencilerini aynı masada buluşturuyor. Spor sonrası bir şeyler içmek için pratik.",
+        "en": "Sitting between the education and sports buildings, this café brings students from both together at the same table. It is handy for a drink after sport."
+      },
+      "fact": {
+        "tr": "Kafe, farklı birimlerden öğrencilerin buluştuğu bir kampüs molası sunar.",
+        "en": "The café offers a campus break where students from different units meet."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.458434&mlon=27.222798#map=19/38.458434/27.222798"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Eğitim & Spor Cafe'nin konumu nasıl tarif edilir?",
+          "en": "How would you describe the location of Education & Sports Café?"
+        },
+        "options": [
+          { "tr": "Eğitim ve spor birimlerinin arasında", "en": "Between the education and sports buildings" },
+          { "tr": "Hastane içinde", "en": "Inside the hospital" },
+          { "tr": "Metro içinde", "en": "Inside the metro station" },
+          { "tr": "Yurt binasında", "en": "In the dormitory building" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Kafe, adındaki iki birimin arasında yer alır.",
+          "en": "The café is located between the two units named after it."
+        }
+      }
+    },
+    {
+      "id": "karavan-kafe",
+      "lat": 38.459187,
+      "lng": 27.214197,
+      "category": "food",
+      "radius": 30,
+      "indoor": true,
+      "name": { "tr": "Karavan Kafe", "en": "Caravan Café" },
+      "story": {
+        "tr": "Bir karavanın içinde kahve içme fikri kulağa tuhaf gelse de burası kampüsün sevilen köşelerinden. Açık havada oturmayı sevenler için güzel bir durak.",
+        "en": "Drinking coffee inside a caravan may sound odd, but this is one of campus's well-loved corners. A nice stop for those who like sitting outdoors."
+      },
+      "fact": {
+        "tr": "Kafe, karavan konseptiyle hizmet veren bir kampüs durağıdır.",
+        "en": "The café is a campus stop that serves with a caravan concept."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.459187&mlon=27.214197#map=19/38.459187/27.214197"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Karavan Kafe'yi öne çıkaran nedir?",
+          "en": "What makes Caravan Café stand out?"
+        },
+        "options": [
+          { "tr": "Karavan konsepti", "en": "Its caravan concept" },
+          { "tr": "Yeraltı salonu", "en": "An underground hall" },
+          { "tr": "Sadece kahvaltı vermesi", "en": "Serving only breakfast" },
+          { "tr": "Kütüphane olması", "en": "Being a library" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Kafenin adı ve konsepti karavan kullanımından gelir.",
+          "en": "The café's name and concept come from its use of a caravan."
+        }
+      }
+    },
+    {
+      "id": "ziraat-satis",
+      "lat": 38.455197,
+      "lng": 27.228102,
+      "category": "food",
+      "radius": 25,
+      "indoor": true,
+      "name": { "tr": "Ziraat Fakültesi Satış Noktası", "en": "Faculty of Agriculture Sales Point" },
+      "story": {
+        "tr": "Ziraat Fakültesi'nin üretimlerinden bazılarını bulabileceğin küçük bir satış noktası. Taze ürün ve uygun fiyat arayanların uğradığı bir yer.",
+        "en": "A small sales point where you can find some of the Faculty of Agriculture's produce. A place visited by those looking for fresh goods at fair prices."
+      },
+      "fact": {
+        "tr": "Satış noktası, fakültenin üretimlerini kampüs içinde öğrencilere sunar.",
+        "en": "The sales point offers the faculty's produce to students on campus."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.455197&mlon=27.228102#map=19/38.455197/27.228102"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Ziraat Fakültesi Satış Noktası'nda ne bulunabilir?",
+          "en": "What can you find at the Faculty of Agriculture Sales Point?"
+        },
+        "options": [
+          { "tr": "Fakültenin ürettiği ürünler", "en": "Produce made by the faculty" },
+          { "tr": "Ders kitapları", "en": "Textbooks" },
+          { "tr": "Spor malzemeleri", "en": "Sports equipment" },
+          { "tr": "Reçeteli ilaçlar", "en": "Prescription medicines" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Satış noktası, fakültenin üretimlerini kampüse taşır.",
+          "en": "The sales point brings the faculty's produce onto campus."
+        }
+      }
+    },
+    {
+      "id": "stadyum",
+      "lat": 38.454508,
+      "lng": 27.229378,
+      "category": "sport",
+      "radius": 45,
+      "indoor": false,
+      "name": { "tr": "Ege Üniversitesi Stadyumu", "en": "Ege University Stadium" },
+      "story": {
+        "tr": "Atletizm pisti ve tribünleriyle kampüsün açık hava spor merkezi. Sabah koşusu yapmak isteyenler genelde erken saatleri tercih ediyor.",
+        "en": "With its athletics track and stands, this is campus's open-air sports centre. Those who want a morning run usually prefer the early hours."
+      },
+      "fact": {
+        "tr": "Stadyum, atletizm ve saha sporları için açık hava alanı sağlar.",
+        "en": "The stadium provides outdoor space for athletics and field sports."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.454508&mlon=27.229378#map=19/38.454508/27.229378"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Ege Üniversitesi Stadyumu hangi sporlara uygundur?",
+          "en": "Which sports is Ege University Stadium suited to?"
+        },
+        "options": [
+          { "tr": "Atletizm ve saha sporları", "en": "Athletics and field sports" },
+          { "tr": "Buz hokeyi", "en": "Ice hockey" },
+          { "tr": "Yüzme", "en": "Swimming" },
+          { "tr": "Satranç", "en": "Chess" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Stadyumun pisti ve sahası atletizm ile saha sporlarına uygundur.",
+          "en": "The stadium's track and field are suited to athletics and field sports."
+        }
+      }
+    },
+    {
+      "id": "spor-20mayis",
+      "lat": 38.45466,
+      "lng": 27.228668,
+      "category": "sport",
+      "radius": 45,
+      "indoor": false,
+      "name": { "tr": "20 Mayıs Spor Tesisleri", "en": "20 Mayıs Sports Facilities" },
+      "story": {
+        "tr": "Farklı branşlar için sahalar ve antrenman alanları bir arada. Spor yapmadan önce tesis saatlerini ve ekipman durumunu sormakta fayda var.",
+        "en": "Pitches and training areas for different sports sit together here. Before playing, it is worth asking about facility hours and equipment availability."
+      },
+      "fact": {
+        "tr": "Tesisler, farklı spor dallarında antrenman ve müsabaka alanları sunar.",
+        "en": "The facilities offer training and competition areas across different sports."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.45466&mlon=27.228668#map=19/38.45466/27.228668"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "20 Mayıs Spor Tesisleri'nde ne yapılabilir?",
+          "en": "What can you do at the 20 Mayıs Sports Facilities?"
+        },
+        "options": [
+          { "tr": "Spor antrenmanı", "en": "Sports training" },
+          { "tr": "Ameliyat", "en": "Surgery" },
+          { "tr": "Konser", "en": "Concerts" },
+          { "tr": "Laboratuvar deneyi", "en": "Laboratory experiments" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Tesisler, farklı branşlarda antrenman ve müsabaka için kullanılır.",
+          "en": "The facilities are used for training and competition in various sports."
+        }
+      }
+    },
+    {
+      "id": "kapali-spor",
+      "lat": 38.456137,
+      "lng": 27.228896,
+      "category": "sport",
+      "radius": 30,
+      "indoor": true,
+      "name": { "tr": "Kapalı Spor Salonu", "en": "Indoor Sports Hall" },
+      "story": {
+        "tr": "Yağmurlu günlerde bile spor yapmayı mümkün kılan kapalı salon. Basketbol ve voleybol için saat ayırtmak gerekebilir.",
+        "en": "An indoor hall that makes sport possible even on rainy days. You may need to book a time slot for basketball and volleyball."
+      },
+      "fact": {
+        "tr": "Kapalı salon, takım sporları ve antrenmanlar için korunaklı alan sağlar.",
+        "en": "The indoor hall provides sheltered space for team sports and training."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.456137&mlon=27.228896#map=19/38.456137/27.228896"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Kapalı Spor Salonu'nun avantajı nedir?",
+          "en": "What is the advantage of the Indoor Sports Hall?"
+        },
+        "options": [
+          { "tr": "Hava koşullarından bağımsız spor imkânı", "en": "Sports regardless of weather conditions" },
+          { "tr": "Açık havada olması", "en": "It is outdoors" },
+          { "tr": "Sadece kışın açık olması", "en": "It opens only in winter" },
+          { "tr": "Derslik olarak kullanılması", "en": "It is used as a classroom" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Kapalı salon, hava koşullarından etkilenmeden spor yapmayı sağlar.",
+          "en": "The indoor hall lets you play sport without being affected by the weather."
+        }
+      }
+    },
+    {
+      "id": "poliklinik",
+      "lat": 38.45778,
+      "lng": 27.229469,
+      "category": "health",
+      "radius": 25,
+      "indoor": true,
+      "name": { "tr": "Kampüs Polikliniği", "en": "Campus Clinic" },
+      "story": {
+        "tr": "Küçük sağlık sorunlarında hastaneye gitmeden önce uğrayabileceğin bir nokta. Muayene için öğrenci kimliğini yanında bulundurmayı unutma.",
+        "en": "A point you can visit for minor health issues before going to the hospital. Don't forget to bring your student ID for the examination."
+      },
+      "fact": {
+        "tr": "Kampüs polikliniği, temel sağlık hizmetlerini kampüs içinde sunar.",
+        "en": "The campus clinic provides basic health services on campus."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.45778&mlon=27.229469#map=19/38.45778/27.229469"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "Kampüs Polikliniği ne için kullanılır?",
+          "en": "What is the Campus Clinic used for?"
+        },
+        "options": [
+          { "tr": "Temel sağlık hizmetleri", "en": "Basic health services" },
+          { "tr": "Ders kaydı", "en": "Course registration" },
+          { "tr": "Yemek", "en": "Meals" },
+          { "tr": "Spor salonu", "en": "A sports hall" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Poliklinik, kampüsteki temel sağlık ihtiyaçlarına yanıt verir.",
+          "en": "The clinic responds to basic health needs on campus."
+        }
+      }
+    },
+    {
+      "id": "amfi-20mayis",
+      "lat": 38.455427,
+      "lng": 27.212261,
+      "category": "art",
+      "radius": 35,
+      "indoor": false,
+      "name": { "tr": "20 Mayıs Amfisi", "en": "20 Mayıs Amphitheatre" },
+      "story": {
+        "tr": "Konser, tiyatro ve açık hava etkinliklerine ev sahipliği yapan geniş bir amfi. Etkinlik günlerinde erken gelip iyi bir yer kapmakta fayda var.",
+        "en": "A spacious amphitheatre hosting concerts, theatre and open-air events. On event days it is worth arriving early to grab a good spot."
+      },
+      "fact": {
+        "tr": "Amfi, açık hava kültür ve sanat etkinlikleri için kullanılan bir alandır.",
+        "en": "The amphitheatre is a space used for open-air cultural and artistic events."
+      },
+      "sources": [
+        "https://www.ege.edu.tr/",
+        "https://www.openstreetmap.org/?mlat=38.455427&mlon=27.212261#map=19/38.455427/27.212261"
+      ],
+      "quiz": {
+        "question": {
+          "tr": "20 Mayıs Amfisi'nde hangi etkinlikler yapılır?",
+          "en": "What kind of events take place at the 20 Mayıs Amphitheatre?"
+        },
+        "options": [
+          { "tr": "Açık hava konser ve gösterileri", "en": "Open-air concerts and shows" },
+          { "tr": "Laboratuvar dersleri", "en": "Laboratory classes" },
+          { "tr": "Ameliyat", "en": "Surgery" },
+          { "tr": "Sınav", "en": "Exams" }
+        ],
+        "answer": 0,
+        "explain": {
+          "tr": "Amfi, açık havada sahne etkinlikleri için tasarlanmış bir alandır.",
+          "en": "The amphitheatre is a space designed for open-air stage events."
+        }
+      }
+    }
+  ]
+}

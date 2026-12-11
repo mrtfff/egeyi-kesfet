@@ -2,7 +2,7 @@ import { chromium } from "playwright-core";
 import fs from "node:fs";
 
 const CHROME = process.env.CHROME || "/home/mrtfff/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome";
-const URL = process.env.URL || "http://localhost:5175/";
+const URL = process.env.URL || "http://localhost:4174/";
 const OUT = "/tmp/opencode/ege/shots";
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -18,12 +18,13 @@ await page.goto(URL, { waitUntil: "domcontentloaded" });
 await page.waitForTimeout(700);
 await page.getByRole("button", { name: /^Devam$/ }).click();
 await page.getByRole("button", { name: /^Devam$/ }).click();
+await page.locator("#nick").fill("Test");
 await page.getByRole("button", { name: /^Başla$/ }).click();
 await page.waitForSelector(".map-canvas");
 await page.waitForTimeout(4000);
 
 // discover
-await page.locator(".ege-marker").first().click();
+await page.locator(".ege-marker:visible").first().click();
 await page.waitForTimeout(400);
 await page.locator(".poi-sheet .btn").click();
 await page.waitForTimeout(400);
@@ -52,6 +53,7 @@ await page.screenshot({ path: `${OUT}/40-after-reset.png` });
 // onboard again
 await page.getByRole("button", { name: /^Devam$/ }).click();
 await page.getByRole("button", { name: /^Devam$/ }).click();
+await page.locator("#nick").fill("Test");
 await page.getByRole("button", { name: /^Başla$/ }).click();
 await page.waitForTimeout(3500);
 

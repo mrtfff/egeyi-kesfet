@@ -1,0 +1,17 @@
+import { chromium } from "playwright-core";
+const browser = await chromium.launch({ executablePath: "/home/mrtfff/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome", args:["--no-sandbox"] });
+const page = await browser.newPage({ viewport:{width:430,height:900} });
+page.on("console", m => console.log("C", m.type(), m.text().slice(0,200)));
+page.on("pageerror", e => console.log("E", e.message));
+page.on("requestfailed", r => console.log("F", r.url().slice(0,100), r.failure()?.errorText));
+await page.goto("http://localhost:4174/", {waitUntil:"domcontentloaded"});
+await page.waitForTimeout(700);
+await page.getByRole("button",{name:/^Devam$/}).click();
+await page.getByRole("button",{name:/^Devam$/}).click();
+await page.locator("#nick").fill("Test");
+await page.getByRole("button",{name:/^Başla$/}).click();
+await page.waitForTimeout(8000);
+console.log("map", await page.evaluate(()=>{const m=window.__egeMap; return m?{loaded:m.loaded(),style:m.isStyleLoaded(),zoom:m.getZoom(),sources:Object.keys(m.getStyle()?.sources||{})}:null}));
+console.log("res", await page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>/openfreemap/.test(r.name)).slice(-5).map(r=>({n:r.name.slice(0,80),d:r.duration}))));
+await page.screenshot({path:"/tmp/opencode/ege/4174.png"});
+await browser.close();

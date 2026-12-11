@@ -1,8 +1,13 @@
-import { Copy, QrCode, Settings2, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { Copy, Gift as GiftIcon, QrCode, Settings2, Sparkles, Trash2, UserPlus } from "lucide-react";
 import { POIS, useStore } from "../lib/store";
 import { useT } from "../lib/hooks";
 import { achievementDefs, levelFromXp, levelProgress, levelTitle } from "../lib/game";
+import { GIFT_ITEMS } from "../lib/gifts";
 import { AchievementIcon } from "./Icon";
+import { AddFriendModal } from "./AddFriendModal";
+import { GiftModal } from "./GiftModal";
+import type { Friend } from "../lib/types";
 
 export function Profile({
   onOpenQR,
@@ -22,6 +27,12 @@ export function Profile({
   const discoveries = useStore((s) => s.discoveries);
   const memories = useStore((s) => s.memories);
   const achievements = useStore((s) => s.achievements);
+  const friends = useStore((s) => s.friends);
+  const gifts = useStore((s) => s.gifts);
+  const removeFriend = useStore((s) => s.removeFriend);
+  const [addOpen, setAddOpen] = useState(false);
+  const [giftFriend, setGiftFriend] = useState<Friend | null>(null);
+  const [redeemOpen, setRedeemOpen] = useState(false);
 
   const state = useStore();
   const level = levelFromXp(xp);
@@ -90,7 +101,7 @@ export function Profile({
           <span>{t("statBadges")}</span>
         </div>
         <div className="stat">
-          <b>0</b>
+          <b>{friends.length}</b>
           <span>{t("statFriends")}</span>
         </div>
       </div>
@@ -138,30 +149,97 @@ export function Profile({
       </div>
 
       <div className="section-title">
+        <h2>{t("friendsTitle")}</h2>
+        <button className="btn btn--ghost btn--sm" onClick={() => setAddOpen(true)}>
+          <UserPlus size={14} /> {t("addFriend")}
+        </button>
+      </div>
+      <div className="card" style={{ padding: "4px 14px" }}>
+        {friends.length === 0 ? (
+          <p className="small muted" style={{ margin: "10px 0 12px" }}>
+            {t("noFriends")}
+          </p>
+        ) : (
+          friends.map((f) => (
+            <div className="friend-row" key={f.id}>
+              <span
+                className="friend-avatar"
+                style={{ background: `linear-gradient(150deg, hsl(${f.avatarSeed},62%,42%), hsl(${(f.avatarSeed + 48) % 360},55%,30%))` }}
+              >
+                {f.nickname.charAt(0).toUpperCase()}
+              </span>
+              <div className="friend-meta">
+                <b>{f.nickname}</b>
+                <span>{f.xp > 0 ? `${f.xp} XP` : "—"}</span>
+              </div>
+              <button className="icon-btn" onClick={() => setGiftFriend(f)} aria-label={t("sendGift")}>
+                <GiftIcon size={16} />
+              </button>
+              <button className="icon-btn" onClick={() => removeFriend(f.id)} aria-label={t("removeFriend")}>
+                <Trash2 size={15} />
+              </button>
+            </div>
+          ))
+        )}
+      </div>
+
+      <div className="section-title">
         <h2>{t("leaderboard")}</h2>
-        <span>{t("comingSoon")}</span>
       </div>
       <div className="card" style={{ padding: "4px 14px" }}>
         <div className="leaderboard">
-          <div className="leader-row">
-            <span className="leader-row__rank">1</span>
-            <span className="leader-row__name">
-              {nickname || t("you")} <span className="muted small">({t("you")})</span>
-            </span>
-            <span className="leader-row__xp">{xp} XP</span>
-          </div>
+          {[{ id: userId, nickname: nickname || t("you"), xp, you: true }, ...friends.map((f) => ({ ...f, you: false }))]
+            .sort((a, b) => b.xp - a.xp)
+            .map((row, i) => (
+              <div className="leader-row" key={row.id}>
+                <span className="leader-row__rank">{i + 1}</span>
+                <span className="leader-row__name">
+                  {row.nickname} {row.you && <span className="muted small">({t("you")})</span>}
+                </span>
+                <span className="leader-row__xp">{row.xp > 0 ? `${row.xp} XP` : "—"}</span>
+              </div>
+            ))}
         </div>
-        <p className="small muted" style={{ margin: "0 0 12px", paddingLeft: 30 }}>
-          {t("noFriends")}
-        </p>
-        <button className="btn btn--ghost btn--wide btn--sm" style={{ marginBottom: 10 }} onClick={onOpenQR}>
-          <QrCode size={14} /> {t("addFriend")}
+      </div>
+
+      <div className="section-title">
+        <h2>{t("receivedGifts")}</h2>
+        <button className="btn btn--ghost btn--sm" onClick={() => setRedeemOpen(true)}>
+          <GiftIcon size={14} /> {t("redeemGift")}
         </button>
+      </div>
+      <div className="card" style={{ padding: "4px 14px" }}>
+        {gifts.length === 0 ? (
+          <p className="small muted" style={{ margin: "10px 0 12px" }}>
+            {t("noGifts")}
+          </p>
+        ) : (
+          gifts.map((g) => {
+            const item = GIFT_ITEMS.find((x) => x.id === g.item);
+            return (
+              <div className="friend-row" key={g.id}>
+                <span className="friend-avatar" style={{ background: "var(--ege-turkuaz-100)", color: "var(--ege-navy-600)" }}>
+                  <GiftIcon size={16} />
+                </span>
+                <div className="friend-meta">
+                  <b>{item ? t(item.label) : g.item}</b>
+                  <span>{g.fromName}</span>
+                </div>
+              </div>
+            );
+          })
+        )}
       </div>
 
       <button className="btn btn--ghost btn--wide mt-16" onClick={onOpenSettings}>
         <Settings2 size={15} /> {t("settings")}
       </button>
+
+      {addOpen && <AddFriendModal onClose={() => setAddOpen(false)} onToast={onToast} />}
+      {giftFriend && (
+        <GiftModal mode="send" friend={giftFriend} onClose={() => setGiftFriend(null)} onToast={onToast} />
+      )}
+      {redeemOpen && <GiftModal mode="redeem" onClose={() => setRedeemOpen(false)} onToast={onToast} />}
     </div>
   );
 }

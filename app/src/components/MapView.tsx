@@ -3,6 +3,7 @@ import { Map as MlMap, Marker, LngLatBounds, setWorkerUrl, type GeoJSONSource } 
 
 setWorkerUrl(`${import.meta.env.BASE_URL}maplibre-worker.js`);
 import type { Lang, Poi } from "../lib/types";
+import { CAMPUS_POLYGON } from "../data/campus";
 import { CATEGORY_COLORS } from "../lib/game";
 
 const STYLE_LIGHT = "https://tiles.openfreemap.org/styles/positron";
@@ -24,6 +25,7 @@ interface Props {
   mode: "demo" | "real";
   onLocation: (loc: UserLocation | null, error?: string) => void;
   lang: Lang;
+  fitKey?: string;
 }
 
 function circle(lng: number, lat: number, meters: number): GeoJSON.Feature<GeoJSON.Polygon> {
@@ -37,30 +39,51 @@ function circle(lng: number, lat: number, meters: number): GeoJSON.Feature<GeoJS
   return { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [points] } };
 }
 
-function convexHull(points: [number, number][]): [number, number][] {
-  const pts = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  const cross = (o: [number, number], a: [number, number], b: [number, number]) =>
-    (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
-  const lower: [number, number][] = [];
-  for (const p of pts) {
-    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop();
-    lower.push(p);
-  }
-  const upper: [number, number][] = [];
-  for (let i = pts.length - 1; i >= 0; i--) {
-    const p = pts[i];
-    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop();
-    upper.push(p);
-  }
-  return lower.slice(0, -1).concat(upper.slice(0, -1));
-}
-
-export function MapView({ pois, discoveries, selectedId, onSelect, theme, mode, onLocation, lang }: Props) {
+export function MapView({ pois, discoveries, selectedId, onSelect, theme, mode, onLocation, lang, fitKey }: Props) {
   const boxRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const markersRef = useRef<Marker[]>([]);
+  const markerPoisRef = useRef<{ marker: Marker; poi: Poi }[]>([]);
   const userRef = useRef<Marker | null>(null);
   const centeredRef = useRef(false);
+  const lastFitRef = useRef<string | undefined>(undefined);
+  const selectedRef = useRef<string | null>(selectedId);
+  const discoveriesRef = useRef(discoveries);
+  const declutterRef = useRef<() => void>(() => {});
+  selectedRef.current = selectedId;
+  discoveriesRef.current = discoveries;
+
+  const declutter = () => {
+    const map = mapRef.current;
+    if (!map) return;
+    const w = map.getContainer().clientWidth;
+    const h = map.getContainer().clientHeight;
+    const sel = selectedRef.current;
+    const disc = discoveriesRef.current;
+    const items = [...markerPoisRef.current].sort((a, b) => {
+      if (a.poi.id === sel) return -1;
+      if (b.poi.id === sel) return 1;
+      const ad = disc[a.poi.id] ? 1 : 0;
+      const bd = disc[b.poi.id] ? 1 : 0;
+      if (ad !== bd) return ad - bd;
+      return a.poi.id.localeCompare(b.poi.id);
+    });
+    const placed: { x: number; y: number }[] = [];
+    for (const { marker, poi } of items) {
+      const p = map.project([poi.lng, poi.lat]);
+      const el = marker.getElement();
+      const inView = p.x > -50 && p.x < w + 50 && p.y > -50 && p.y < h + 50;
+      const isSel = poi.id === sel;
+      const clash = placed.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < 30);
+      if (!inView || (clash && !isSel)) {
+        el.style.display = "none";
+        continue;
+      }
+      el.style.display = "";
+      placed.push({ x: p.x, y: p.y });
+    }
+  };
+  declutterRef.current = declutter;
 
   useEffect(() => {
     if (!boxRef.current || mapRef.current) return;
@@ -77,15 +100,25 @@ export function MapView({ pois, discoveries, selectedId, onSelect, theme, mode, 
     (window as unknown as { __egeMap?: MlMap }).__egeMap = map;
     map.on("error", (e) => console.error("MAPERROR", e.error?.message ?? String(e)));
     map.on("click", () => onSelect(null));
+    const schedule = () => requestAnimationFrame(() => declutterRef.current());
+    map.on("move", schedule);
+    map.on("zoom", schedule);
+    map.on("resize", schedule);
     map.on("load", () => {
       map.resize();
-      const hull = convexHull(pois.map((p) => [p.lng, p.lat] as [number, number]));
+      const bounds = new LngLatBounds();
+      CAMPUS_POLYGON.forEach(([lng, lat]) => bounds.extend([lng, lat]));
+      map.fitBounds(bounds, {
+        padding: { top: 58, bottom: 275, left: 36, right: 36 },
+        maxZoom: 14.8,
+        duration: 0,
+      });
       if (!map.getSource("campus")) map.addSource("campus", {
         type: "geojson",
         data: {
           type: "Feature",
           properties: {},
-          geometry: { type: "Polygon", coordinates: [[...hull, hull[0]]] },
+          geometry: { type: "Polygon", coordinates: [CAMPUS_POLYGON] },
         },
       });
       if (!map.getLayer("campus-fill"))
@@ -116,9 +149,6 @@ export function MapView({ pois, discoveries, selectedId, onSelect, theme, mode, 
         paint: { "line-color": "#0D71D1", "line-width": 2, "line-dasharray": [2, 2] },
       });
     });
-    const bounds = new LngLatBounds();
-    pois.forEach((p) => bounds.extend([p.lng, p.lat]));
-    if (pois.length) map.fitBounds(bounds, { padding: 54, maxZoom: 16, duration: 0 });
     return () => {
       map.remove();
       mapRef.current = null;
@@ -131,14 +161,13 @@ export function MapView({ pois, discoveries, selectedId, onSelect, theme, mode, 
     if (!map) return;
     map.setStyle(theme === "dark" ? STYLE_DARK : STYLE_LIGHT);
     map.once("styledata", () => {
-      const hull = convexHull(pois.map((p) => [p.lng, p.lat] as [number, number]));
       if (!map.getSource("campus")) {
         map.addSource("campus", {
           type: "geojson",
           data: {
             type: "Feature",
             properties: {},
-            geometry: { type: "Polygon", coordinates: [[...hull, hull[0]]] },
+            geometry: { type: "Polygon", coordinates: [CAMPUS_POLYGON] },
           },
         });
         map.addLayer({
@@ -157,6 +186,7 @@ export function MapView({ pois, discoveries, selectedId, onSelect, theme, mode, 
       if (!map.getSource("selection")) {
         map.addSource("selection", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       }
+      requestAnimationFrame(() => declutterRef.current());
       if (!map.getLayer("selection-fill")) {
         map.addLayer({
           id: "selection-fill",
@@ -176,9 +206,24 @@ export function MapView({ pois, discoveries, selectedId, onSelect, theme, mode, 
 
   useEffect(() => {
     const map = mapRef.current;
+    if (!map || !map.isStyleLoaded() || !pois.length) return;
+    if (lastFitRef.current === fitKey) return;
+    lastFitRef.current = fitKey;
+    const b = new LngLatBounds();
+    pois.forEach((p) => b.extend([p.lng, p.lat]));
+    map.fitBounds(b, {
+      padding: { top: 58, bottom: 275, left: 36, right: 36 },
+      maxZoom: 15.5,
+      duration: 550,
+    });
+  }, [fitKey, pois]);
+
+  useEffect(() => {
+    const map = mapRef.current;
     if (!map) return;
     markersRef.current.forEach((m) => m.remove());
     markersRef.current = [];
+    markerPoisRef.current = [];
     pois.forEach((poi) => {
       const el = document.createElement("button");
       el.className = "ege-marker";
@@ -186,6 +231,9 @@ export function MapView({ pois, discoveries, selectedId, onSelect, theme, mode, 
       if (discoveries[poi.id]) el.classList.add("is-discovered");
       if (selectedId === poi.id) el.classList.add("is-selected");
       el.setAttribute("aria-label", poi.name[lang]);
+      el.dataset.poi = poi.id;
+      el.dataset.lng = String(poi.lng);
+      el.dataset.lat = String(poi.lat);
       el.title = poi.name[lang];
       el.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -195,7 +243,9 @@ export function MapView({ pois, discoveries, selectedId, onSelect, theme, mode, 
         .setLngLat([poi.lng, poi.lat])
         .addTo(map);
       markersRef.current.push(marker);
+      markerPoisRef.current.push({ marker, poi });
     });
+    requestAnimationFrame(() => declutterRef.current());
   }, [pois, discoveries, selectedId, lang, onSelect]);
 
   useEffect(() => {

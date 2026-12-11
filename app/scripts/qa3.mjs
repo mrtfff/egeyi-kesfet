@@ -2,7 +2,7 @@ import { chromium } from "playwright-core";
 import fs from "node:fs";
 
 const CHROME = process.env.CHROME || "/home/mrtfff/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome";
-const URL = process.env.URL || "http://localhost:5175/";
+const URL = process.env.URL || "http://localhost:4174/";
 const OUT = "/tmp/opencode/ege/shots";
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -22,6 +22,7 @@ await page.waitForTimeout(700);
 await page.getByRole("button", { name: /^Devam$/ }).click();
 await page.getByRole("button", { name: /^Devam$/ }).click();
 await page.getByRole("button", { name: /Gerçek konum/ }).click();
+await page.locator("#nick").fill("Test");
 await page.getByRole("button", { name: /^Başla$/ }).click();
 await page.waitForSelector(".map-canvas");
 await page.waitForTimeout(6000);
@@ -29,7 +30,7 @@ console.log("user dot", await page.locator(".user-dot").count());
 await page.screenshot({ path: `${OUT}/30-real-map.png` });
 
 // select first marker and check CTA
-await page.locator(".ege-marker").first().click();
+await page.locator(".ege-marker:visible").first().click();
 await page.waitForTimeout(500);
 const cta = page.locator(".poi-sheet .btn").last();
 console.log("cta disabled", await cta.isDisabled());

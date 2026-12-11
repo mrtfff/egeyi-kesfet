@@ -1,10 +1,11 @@
 import { useRef, useState } from "react";
-import { CalendarDays, Camera, MapPin, Plus, Share2, Trash2, X } from "lucide-react";
+import { CalendarDays, Camera, Inbox, MapPin, Plus, Send, Share2, Trash2, X } from "lucide-react";
 import { POI_MAP, useStore } from "../lib/store";
 import { useT } from "../lib/hooks";
 import { formatDate, formatDistance } from "../lib/game";
 import type { Memory, Poi } from "../lib/types";
 import { CategoryIcon } from "./Icon";
+import { MemoryShareModal } from "./MemoryShareModal";
 
 async function readPhoto(file: File): Promise<string | undefined> {
   if (!file.type.startsWith("image/")) return undefined;
@@ -31,7 +32,13 @@ async function readPhoto(file: File): Promise<string | undefined> {
   return canvas.toDataURL("image/jpeg", 0.82);
 }
 
-export function Memories({ onShare }: { onShare: (poi: Poi, note?: string) => void }) {
+export function Memories({
+  onShare,
+  onToast,
+}: {
+  onShare: (poi: Poi, note?: string) => void;
+  onToast: (m: string) => void;
+}) {
   const t = useT();
   const lang = useStore((s) => s.lang);
   const memories = useStore((s) => s.memories);
@@ -40,6 +47,8 @@ export function Memories({ onShare }: { onShare: (poi: Poi, note?: string) => vo
   const deleteMemory = useStore((s) => s.deleteMemory);
   const addMemory = useStore((s) => s.addMemory);
   const [composer, setComposer] = useState(false);
+  const [shareTarget, setShareTarget] = useState<Memory | null>(null);
+  const [redeemOpen, setRedeemOpen] = useState(false);
   const [note, setNote] = useState("");
   const [photo, setPhoto] = useState<string | undefined>();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -59,9 +68,14 @@ export function Memories({ onShare }: { onShare: (poi: Poi, note?: string) => vo
           <h1>{t("memoriesTitle")}</h1>
           <p>{t("memoriesBody")}</p>
         </div>
-        <button className="btn btn--sm" onClick={() => setComposer(true)}>
-          <Plus size={15} /> {t("addMemory")}
-        </button>
+        <div style={{ display: "grid", gap: 6 }}>
+          <button className="btn btn--sm" onClick={() => setComposer(true)}>
+            <Plus size={15} /> {t("addMemory")}
+          </button>
+          <button className="btn btn--ghost btn--sm" onClick={() => setRedeemOpen(true)}>
+            <Inbox size={14} /> {t("redeemMemory")}
+          </button>
+        </div>
       </div>
 
       <div className="stats-row">
@@ -103,9 +117,17 @@ export function Memories({ onShare }: { onShare: (poi: Poi, note?: string) => vo
                   <div className="memory__date">
                     {formatDate(m.createdAt, lang)}
                     {poi ? ` · ${t("discovered")}` : ""}
+                    {m.fromName ? ` · ${t("fromFriend")} ${m.fromName}` : ""}
                   </div>
                 </div>
                 <div className="memory__actions">
+                  <button
+                    className="icon-btn"
+                    onClick={() => setShareTarget(m)}
+                    aria-label={t("shareMemory")}
+                  >
+                    <Send size={15} />
+                  </button>
                   {poi && (
                     <button className="icon-btn" onClick={() => onShare(poi, m.note)} aria-label={t("share")}>
                       <Share2 size={15} />
@@ -125,6 +147,13 @@ export function Memories({ onShare }: { onShare: (poi: Poi, note?: string) => vo
             );
           })}
         </div>
+      )}
+
+      {shareTarget && (
+        <MemoryShareModal memory={shareTarget} onClose={() => setShareTarget(null)} onToast={onToast} />
+      )}
+      {redeemOpen && (
+        <MemoryShareModal onClose={() => setRedeemOpen(false)} onToast={onToast} />
       )}
 
       {composer && (
@@ -188,6 +217,10 @@ function colorFor(poi: Poi): string {
     sport: "#00B0F0",
     health: "#C62828",
     admin: "#5C6B8A",
+    myo: "#0D71D1",
+    institute: "#545389",
+    dorm: "#7C7BA4",
+    gate: "#5C6B8A",
   } as const;
   return map[poi.category];
 }

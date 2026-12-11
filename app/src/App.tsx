@@ -159,7 +159,7 @@ export default function App() {
       ) : tab === "collection" ? (
         <Collection onOpenPoi={(id) => setDiscoverId(id)} />
       ) : tab === "memories" ? (
-        <Memories onShare={(poi, note) => setShare({ poi, note })} />
+        <Memories onShare={(poi, note) => setShare({ poi, note })} onToast={showToast} />
       ) : (
         <Profile
           onOpenQR={() => setQrOpen(true)}

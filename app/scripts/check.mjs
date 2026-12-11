@@ -8,6 +8,7 @@ await page.goto("http://localhost:5175/", {waitUntil:"networkidle"});
 await page.waitForTimeout(1000);
 await page.getByRole("button",{name:/Devam/}).click();
 await page.getByRole("button",{name:/Devam/}).click();
+await page.locator("#nick").fill("Test");
 await page.getByRole("button",{name:/^Başla$/}).click();
 await page.waitForTimeout(8000);
 console.log("canvas", await page.locator("canvas.maplibregl-canvas").count());

@@ -7,6 +7,7 @@ await page.goto("http://localhost:5175/", {waitUntil:"domcontentloaded"});
 await page.waitForTimeout(700);
 await page.getByRole("button",{name:/^Devam$/}).click();
 await page.getByRole("button",{name:/^Devam$/}).click();
+await page.locator("#nick").fill("Test");
 await page.getByRole("button",{name:/^Başla$/}).click();
 await page.waitForTimeout(3000);
 await page.locator(".app-header .icon-btn").click();

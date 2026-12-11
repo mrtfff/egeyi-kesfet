@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Check, Navigation, Target } from "lucide-react";
 import { useStore, POIS } from "../lib/store";
 import { useT } from "../lib/hooks";
-import { CATEGORY_COLORS, CATEGORY_LABELS, dailyQuests, distanceMeters, formatDistance } from "../lib/game";
+import { CATEGORY_COLORS, CATEGORY_LABELS, CATEGORY_ORDER, dailyQuests, distanceMeters, formatDistance } from "../lib/game";
 import { MapView, type UserLocation } from "./MapView";
 import { CategoryIcon } from "./Icon";
 import type { Category, Poi } from "../lib/types";
@@ -23,15 +23,23 @@ export function MapScreen({ theme, onDiscover }: Props) {
   const userId = useStore((s) => s.userId);
   const xp = useStore((s) => s.xp);
   const setMode = useStore((s) => s.setMode);
+  const daily = useStore((s) => s.daily);
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [filter, setFilter] = useState<Category | "all">("all");
   const [userLoc, setUserLoc] = useState<UserLocation | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
-  const quests = useMemo(() => dailyQuests(useStore.getState(), POIS), [userId, discoveries, xp]);
+  const quests = useMemo(
+    () => dailyQuests(useStore.getState(), POIS),
+    [daily, discoveries, userId, xp]
+  );
 
-  const categories = useMemo(() => Array.from(new Set(POIS.map((p) => p.category))), []);
+  useEffect(() => {
+    useStore.getState().ensureDailyQuests();
+  }, []);
+
+  const categories = useMemo(() => CATEGORY_ORDER.filter((c) => POIS.some((p) => p.category === c)), []);
   const visible = useMemo(
     () => (filter === "all" ? POIS : POIS.filter((p) => p.category === filter)),
     [filter]
@@ -40,12 +48,12 @@ export function MapScreen({ theme, onDiscover }: Props) {
   const selected = selectedId ? POIS.find((p) => p.id === selectedId) ?? null : null;
   const origin = userLoc ?? CAMPUS;
   const nearest = useMemo(() => {
-    const pool = POIS.filter((p) => !discoveries[p.id]);
-    const list = pool.length ? pool : POIS;
+    const pool = visible.filter((p) => !discoveries[p.id]);
+    const list = pool.length ? pool : visible;
     return [...list].sort((a, b) => distanceMeters(origin, a) - distanceMeters(origin, b))[0];
-  }, [discoveries, origin.lat, origin.lng]);
+  }, [discoveries, origin.lat, origin.lng, visible]);
 
-  const poi = selected ?? nearest;
+  const poi = selected;
   const dist = poi ? distanceMeters(origin, poi) : 0;
   const discovered = poi ? Boolean(discoveries[poi.id]) : false;
   const inRange = dist <= (poi?.radius ?? 30) + (userLoc?.accuracy ?? 0) * 0.5;
@@ -84,6 +92,7 @@ export function MapScreen({ theme, onDiscover }: Props) {
         theme={theme}
         mode={mode}
         lang={lang}
+        fitKey={filter}
         onLocation={(loc, err) => {
           setUserLoc(loc);
           if (err && err !== "unsupported") {
@@ -94,7 +103,13 @@ export function MapScreen({ theme, onDiscover }: Props) {
       />
 
       <div className="map-top">
-        <button className={`filter-chip ${filter === "all" ? "is-active" : ""}`} onClick={() => setFilter("all")}>
+        <button
+          className={`filter-chip ${filter === "all" ? "is-active" : ""}`}
+          onClick={() => {
+            setFilter("all");
+            setSelectedId(null);
+          }}
+        >
           {t("filterAll")} <span className="filter-chip__count">{POIS.length}</span>
         </button>
         {categories.map((c) => {
@@ -103,7 +118,10 @@ export function MapScreen({ theme, onDiscover }: Props) {
             <button
               key={c}
               className={`filter-chip ${filter === c ? "is-active" : ""}`}
-              onClick={() => setFilter(filter === c ? "all" : c)}
+              onClick={() => {
+                setFilter(filter === c ? "all" : c);
+                setSelectedId(null);
+              }}
             >
               {CATEGORY_LABELS[c][lang]} <span className="filter-chip__count">{n}</span>
             </button>
@@ -146,10 +164,7 @@ export function MapScreen({ theme, onDiscover }: Props) {
                 <CategoryIcon category={poi.category} size={20} />
               </span>
               <div className="poi-sheet__meta">
-                <div className="poi-sheet__cat">
-                  {!selected ? `${t("nearest")} · ` : ""}
-                  {CATEGORY_LABELS[poi.category][lang]}
-                </div>
+                <div className="poi-sheet__cat">{CATEGORY_LABELS[poi.category][lang]}</div>
                 <h2 className="poi-sheet__name">{poi.name[lang]}</h2>
               </div>
               {discovered ? (
@@ -173,6 +188,30 @@ export function MapScreen({ theme, onDiscover }: Props) {
               <button className="btn" onClick={handleDiscoverClick} disabled={!canDiscover && !discovered}>
                 {discovered ? t("visitAgain") : t("discover")}
               </button>
+            </div>
+          </div>
+        )}
+
+        {!poi && (
+          <div className="poi-sheet poi-sheet--empty">
+            <span className="poi-empty__icon">
+              <Target size={20} />
+            </span>
+            <div className="poi-empty__body">
+              <div className="poi-sheet__cat">{t("mapHint")}</div>
+              <h2 className="poi-sheet__name">{t("chooseStop")}</h2>
+              <p className="poi-empty__text">{t("chooseStopBody")}</p>
+              {nearest && (
+                <button
+                  className="btn btn--ghost btn--sm mt-8"
+                  onClick={() => {
+                    setSelectedId(nearest.id);
+                    chime("tap");
+                  }}
+                >
+                  {t("findNearest")} · {nearest.name[lang]}
+                </button>
+              )}
             </div>
           </div>
         )}

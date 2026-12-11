@@ -2,7 +2,7 @@ import { chromium } from "playwright-core";
 import fs from "node:fs";
 
 const CHROME = process.env.CHROME || "/home/mrtfff/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome";
-const URL = process.env.URL || "http://localhost:5175/";
+const URL = process.env.URL || "http://localhost:4174/";
 const OUT = "/tmp/opencode/ege/shots";
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -34,6 +34,7 @@ await shot("02-intro");
 await page.getByRole("button", { name: /Devam/ }).click();
 await page.waitForTimeout(250);
 await shot("03-mode");
+await page.locator("#nick").fill("Test");
 await page.getByRole("button", { name: /^Başla$/ }).click();
 
 await page.waitForSelector(".map-canvas", { timeout: 15000 });
@@ -44,7 +45,7 @@ const markers = await page.locator(".ege-marker").count();
 console.log("markers", markers);
 
 // select the first marker
-await page.locator(".ege-marker").first().click();
+await page.locator(".ege-marker:visible").first().click();
 await page.waitForTimeout(600);
 await shot("05-sheet");
 
