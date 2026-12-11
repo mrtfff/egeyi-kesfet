@@ -1,0 +1,84 @@
+name: Release
+
+# Elle tetiklenir: Actions → Release → Run workflow.
+# Verilen etiketi checkout eder, web + APK derler ve GitHub Release'e ekler.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Sürüm etiketi (örn. v1.0.0)"
+        required: true
+        type: string
+      prerelease:
+        description: "Ön sürüm olarak işaretle"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: APK derle ve yayınla
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu etiketten al
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: JDK 21 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Android SDK kur
+        uses: android-actions/setup-android@v3
+
+      - name: Bağımlılıkları kur
+        working-directory: app
+        run: npm ci
+
+      - name: Web derlemesi
+        working-directory: app
+        run: npm run build
+
+      - name: Capacitor senkronizasyonu
+        working-directory: app
+        run: npx cap sync android
+
+      - name: APK derle
+        working-directory: app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --console=plain
+
+      - name: APK ve özeti hazırla
+        env:
+          VERSION: ${{ inputs.tag }}
+        run: |
+          mkdir -p out
+          cp app/android/app/build/outputs/apk/debug/app-debug.apk "out/egeyi-kesfet-${VERSION}.apk"
+          cd out
+          sha256sum ./*.apk > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Release'e yükle
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          name: ${{ inputs.tag }}
+          prerelease: ${{ inputs.prerelease }}
+          generate_release_notes: true
+          files: |
+            out/*.apk
+            out/SHA256SUMS

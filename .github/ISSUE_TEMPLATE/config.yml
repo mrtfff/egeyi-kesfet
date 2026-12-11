@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Canlı demo
+    url: https://mrtfff.github.io/egeyi-kesfet/
+    about: Uygulamayı tarayıcıda deneyin.
+  - name: Dokümantasyon
+    url: https://github.com/mrtfff/egeyi-kesfet#readme
+    about: Kurulum, oyun konsepti ve teknik mimari.
+  - name: Güvenlik açığı
+    url: https://github.com/mrtfff/egeyi-kesfet/security/policy
+    about: Güvenlik açıklarını lütfen herkese açık bildirmeyin.

@@ -1,5 +1,13 @@
 # Ege’yi Keşfet — Marka Kiti, Tasarım Sistemi ve Çalışan Demo
 
+[![CI](https://github.com/mrtfff/egeyi-kesfet/actions/workflows/ci.yml/badge.svg)](https://github.com/mrtfff/egeyi-kesfet/actions/workflows/ci.yml)
+[![Pages](https://github.com/mrtfff/egeyi-kesfet/actions/workflows/pages.yml/badge.svg)](https://github.com/mrtfff/egeyi-kesfet/actions/workflows/pages.yml)
+[![Sürüm](https://img.shields.io/github/v/release/mrtfff/egeyi-kesfet?label=s%C3%BCr%C3%BCm&color=242368)](https://github.com/mrtfff/egeyi-kesfet/releases/latest)
+[![Lisans](https://img.shields.io/badge/lisans-MIT%20(kod)-80CDEC)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-web%20%7C%20android-242368)](#android-apk)
+
+**Canlı demo:** <https://mrtfff.github.io/egeyi-kesfet/>
+
 Ege Üniversitesi için geliştirilecek uygulama/oyun projelerinde kullanılmak üzere hazırlanmış **marka varlıkları + tasarım sistemi**.
 
 Resmî kaynaklardan (2018 kurumsal kimlik kılavuzu ve `egelogo.ege.edu.tr` arşivi) indirilen logolar, renk değerleri, fontlar ve doku; ardından uygulama/oyun bağlamı için token’lara ve kurallara dönüştürüldü.
@@ -27,6 +35,8 @@ Resmî kaynaklardan (2018 kurumsal kimlik kılavuzu ve `egelogo.ege.edu.tr` arş
 ---
 
 ## Çalışan demo
+
+**Tarayıcıda dene:** <https://mrtfff.github.io/egeyi-kesfet/> (GitHub Pages, güncel `main`)
 
 ```bash
 cd app
@@ -63,6 +73,21 @@ Test raporu: [`docs/TEST-RAPORU.md`](docs/TEST-RAPORU.md) · APK ekranları: [`d
 
 ![APK harita](docs/gorseller/apk-harita.png)
 
+### İndirme ve sürümler
+
+| Ne? | Nerede? |
+|---|---|
+| Web demosu (güncel) | <https://mrtfff.github.io/egeyi-kesfet/> |
+| Android APK | [Son sürüm](https://github.com/mrtfff/egeyi-kesfet/releases/latest) · [`build/egeyi-kesfet-demo.apk`](build/egeyi-kesfet-demo.apk) |
+| Sürüm notları | [`CHANGELOG.md`](CHANGELOG.md) |
+| Tüm sürümler | <https://github.com/mrtfff/egeyi-kesfet/releases> |
+
+APK bütünlüğünü doğrulama:
+
+```bash
+sha256sum -c build/SHA256SUMS
+```
+
 ### Ekranlar
 
 | Keşif kartı | Anı defteri | Paylaşım |
@@ -93,6 +118,14 @@ Bu kit, **“Ege’yi Keşfet”** adlı konum tabanlı keşif oyununun marka ve
 ├── README.md                  ← bu dosya
 ├── BRAND.md                   ← resmî marka kuralları + varlık envanteri
 ├── DESIGN.md                  ← tasarım sistemi (token + kural, ajanlar için)
+├── CHANGELOG.md               ← sürüm notları
+├── CONTRIBUTING.md            ← katkı ve yayın rehberi
+├── SECURITY.md                ← güvenlik politikası
+├── CODE_OF_CONDUCT.md         ← davranış kuralları
+├── LICENSE                    ← MIT (kod)
+├── NOTICE.md                  ← marka ve üçüncü taraf varlıklar
+├── .github/                   ← CI, Pages, issue/PR şablonları
+│
 ├── app/                       ← çalışan web demosu (Vite + React + MapLibre)
 │   ├── README.md              ← kurulum, özellikler, test
 │   ├── src/
@@ -106,7 +139,9 @@ Bu kit, **“Ege’yi Keşfet”** adlı konum tabanlı keşif oyununun marka ve
 │   └── gorseller/             ← demo ekran görüntüleri
 │
 ├── build/
-│   └── egeyi-kesfet-demo.apk  ← kurulabilir Android demosu
+│   ├── egeyi-kesfet-demo.apk  ← kurulabilir Android demosu
+│   ├── SHA256SUMS             ← APK bütünlük özeti
+│   └── README.md              ← APK kurulum/derleme notları
 │
 ├── brand/
 │   ├── board.html             ← görsel brand board (tarayıcıda aç)
@@ -164,6 +199,27 @@ Tam palet: `DESIGN.md` → Colors · `tokens/tokens.css`.
 - **Font lisansı:** Microgramma Becker Med Extd ve Eurostile ticari fontlardır; pakette yoktur. Montserrat (OFL) ikame olarak eklenmiştir.
 - **Renk farkı:** Kılavuz CMYK verir. Ekran değerleri üretime göre değişir; bu sistem logo PNG’sinden örneklenen `#242368` / `#80CDEC` çiftini referans alır.
 - **Birim logoları:** 2014–2018 arşivine dayanır; güncelliğini ilgili birimden doğrulayın.
+
+---
+
+## Katkı
+
+Katkılar memnuniyetle karşılanır. Kurulum, dal/commit düzeni ve sürüm
+yayınlama adımları için [`CONTRIBUTING.md`](CONTRIBUTING.md) dosyasına bakın.
+Hata ve öneriler için issue şablonlarını kullanabilirsiniz.
+
+- CI: her push/PR'da tip kontrolü + üretim derlemesi
+- Pages: `main` her güncellendiğinde canlı demo yeniden yayınlanır
+- Güvenlik: [`SECURITY.md`](SECURITY.md) · Davranış: [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
+
+---
+
+## Lisans
+
+- **Kod:** [MIT](LICENSE) © 2026 Mert Efe Güner
+- **Marka varlıkları:** `brand/` altındaki logolar, doku, şablonlar ve kılavuz
+  Ege Üniversitesi'nin haklarına tabidir; MIT kapsamında değildir.
+  Ayrıntı: [`NOTICE.md`](NOTICE.md)
 
 ---
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Map as MlMap, Marker, LngLatBounds, setWorkerUrl, type GeoJSONSource } from "maplibre-gl";
 
-setWorkerUrl("/maplibre-worker.js");
+setWorkerUrl(`${import.meta.env.BASE_URL}maplibre-worker.js`);
 import type { Lang, Poi } from "../lib/types";
 import { CATEGORY_COLORS } from "../lib/game";
 

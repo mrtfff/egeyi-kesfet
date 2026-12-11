@@ -1,0 +1,19 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
+*.eps binary
+*.ppt binary
+*.doc binary
+*.zip binary
+*.apk binary
+*.jar binary
+
+package-lock.json linguist-generated=true
+app/public/maplibre-worker.js linguist-generated=true

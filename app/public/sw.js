@@ -1,4 +1,6 @@
 const CACHE = "ege-kesfet-v1";
+// Alt dizinde (GitHub Pages) de doğru kökü bul.
+const BASE = new URL("./", self.location).pathname;
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => {
   event.waitUntil(
@@ -18,7 +20,7 @@ self.addEventListener("fetch", (event) => {
           void caches.open(CACHE).then((cache) => cache.put(req, copy));
           return res;
         })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match("/")))
+        .catch(() => caches.match(req).then((hit) => hit || caches.match(BASE)))
     );
     return;
   }

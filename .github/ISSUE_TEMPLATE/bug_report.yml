@@ -1,0 +1,59 @@
+name: Hata bildirimi
+description: Bir hata veya beklenmeyen davranış bildirin
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Hata bildirimi için teşekkürler. Lütfen güvenlik açıklarını burada
+        paylaşmayın; `SECURITY.md` dosyasındaki özel yolu kullanın.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Ne oldu?
+      description: Beklenen ve gerçekleşen davranışı açıklayın.
+      placeholder: "Haritada marker'a dokununca keşif kartı açılmıyor..."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Yeniden üretme adımları
+      placeholder: |
+        1. Uygulamayı aç
+        2. Demo modunu seç
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Web (masaüstü)
+        - Web (mobil tarayıcı)
+        - Android APK
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Ortam
+      description: Tarayıcı/sürüm, işletim sistemi, cihaz veya APK sürümü.
+      placeholder: "Chrome 131 · Windows 11 · APK 1.0"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Konsol / ekran görüntüsü
+      description: Varsa hata mesajları veya ekran görüntüsü ekleyin.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Kontrol listesi
+      options:
+        - label: Benzer bir issue olup olmadığını aradım.
+          required: true
+        - label: Bu bir güvenlik açığı değil.
+          required: true

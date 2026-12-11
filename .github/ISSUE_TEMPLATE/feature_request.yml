@@ -1,0 +1,46 @@
+name: Özellik önerisi
+description: Yeni bir özellik veya iyileştirme önerin
+title: "[Öneri] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Hangi sorunu çözüyor?
+      description: Özelliğin hangi ihtiyaca yanıt verdiğini açıklayın.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Önerilen çözüm
+      description: Aklınızdaki davranışı veya tasarımı anlatın.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatifler
+      description: Düşündüğünüz başka çözümler var mı?
+  - type: dropdown
+    id: area
+    attributes:
+      label: Alan
+      options:
+        - Harita / keşif
+        - Oyun / görev / rozet
+        - Anı defteri / paylaşım
+        - Arayüz / tema / erişilebilirlik
+        - Android / Capacitor
+        - Marka / tasarım sistemi
+        - Dokümantasyon
+        - Diğer
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Kontrol listesi
+      options:
+        - label: Benzer bir öneri olup olmadığını aradım.
+          required: true
