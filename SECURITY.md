@@ -10,10 +10,8 @@
 
 Lütfen güvenlik açıklarını **herkese açık issue olarak açmayın**.
 
-- Tercih edilen yol: GitHub **Security → Report a vulnerability**
-  (özel güvenlik danışmanlığı).
-- Alternatif: `mertefeguner@gmail.com` adresine konu satırında `[SECURITY]`
-  ile e-posta gönderin.
+- GitHub **Security → Report a vulnerability** (özel güvenlik danışmanlığı)
+  üzerinden bildirin. Bildirim yalnızca depo sahibine görünür.
 
 48 saat içinde ilk yanıt hedeflenir. Doğrulanan açıklar için düzeltme sürümü
 yayınlanana kadar ayrıntılar gizli tutulur.

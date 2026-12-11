@@ -22,9 +22,9 @@ ayrımı gözetmeksizin herkes için açık ve saygılı bir ortam sunmayı ama�
 
 ## Uygulama
 
-Kabul edilemez davranışları `mertefeguner@gmail.com` adresine bildirebilirsiniz.
-Bildirimler gizlilikle incelenir; gerektiğinde uyarı, geçici veya kalıcı
-yasaklama uygulanabilir.
+Kabul edilemez davranışları GitHub **Security → Report a vulnerability**
+kanalıyla özel olarak depo sahibine bildirebilirsiniz. Bildirimler gizlilikle
+incelenir; gerektiğinde uyarı, geçici veya kalıcı yasaklama uygulanabilir.
 
 Bu metin [Contributor Covenant 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/)
 esas alınarak kısaltılmıştır.
