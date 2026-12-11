@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Ege\'yi Keşfet</string>
+    <string name="title_activity_main">Ege\'yi Keşfet</string>
+    <string name="package_name">tr.edu.ege.kesfet</string>
+    <string name="custom_url_scheme">tr.edu.ege.kesfet</string>
+</resources>

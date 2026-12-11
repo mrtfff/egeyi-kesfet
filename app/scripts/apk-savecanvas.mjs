@@ -1,0 +1,14 @@
+import WebSocket from "ws";
+import fs from "node:fs";
+const list = await (await fetch("http://localhost:9222/json/list")).json();
+const target = list.find(t => t.url.startsWith("https://localhost")) || list[0];
+const ws = new WebSocket(target.webSocketDebuggerUrl);
+let id=0; const pending=new Map();
+ws.on("message", raw=>{const m=JSON.parse(raw); if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(m.error):p.resolve(m.result);}});
+await new Promise((res,rej)=>{ws.on("open",res);ws.on("error",rej);});
+const send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}));});
+const r = await send("Runtime.evaluate",{expression:"window.__egeMap.getCanvas().toDataURL('image/png')",returnByValue:true});
+const data = r.result.value.replace(/^data:image\/png;base64,/, "");
+fs.writeFileSync("/tmp/opencode/ege/shots/apk-canvas.png", Buffer.from(data,"base64"));
+console.log("saved", data.length);
+ws.close();

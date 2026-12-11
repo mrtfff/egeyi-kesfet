@@ -1,0 +1,23 @@
+import WebSocket from "ws";
+import fs from "node:fs";
+const list = await (await fetch("http://localhost:9222/json/list")).json();
+const target = list.find(t => t.url.startsWith("https://localhost")) || list[0];
+const ws = new WebSocket(target.webSocketDebuggerUrl);
+let id=0; const pending=new Map();
+ws.on("message", raw=>{const m=JSON.parse(raw); if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(m.error):p.resolve(m.result);}});
+await new Promise((res,rej)=>{ws.on("open",res);ws.on("error",rej);});
+const send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}));});
+const js=async e=>{const r=await send("Runtime.evaluate",{expression:e,returnByValue:true,awaitPromise:true}); if(r.exceptionDetails) console.log("EX",JSON.stringify(r.exceptionDetails).slice(0,300)); return r.result.value;};
+await send("Page.enable");
+console.log(await js(`(()=>{
+  const c=document.createElement('canvas'); c.width=300;c.height=300;
+  c.style.cssText='position:fixed;left:60px;top:400px;z-index:99999;border:4px solid black';
+  document.body.appendChild(c);
+  const gl=c.getContext('webgl2')||c.getContext('webgl');
+  gl.clearColor(1,0,0,1); gl.clear(gl.COLOR_BUFFER_BIT);
+  return gl.getParameter(gl.VERSION);
+})()`));
+await new Promise(r=>setTimeout(r,1000));
+const {data}=await send("Page.captureScreenshot",{format:"png"});
+fs.writeFileSync("/tmp/opencode/ege/shots/apk-31-webgl.png",Buffer.from(data,"base64"));
+ws.close();

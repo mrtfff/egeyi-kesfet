@@ -1,0 +1,17 @@
+import WebSocket from "ws";
+const list = await (await fetch("http://localhost:9222/json/list")).json();
+const target = list.find(t => t.url.startsWith("https://localhost")) || list[0];
+const ws = new WebSocket(target.webSocketDebuggerUrl);
+let id=0; const pending=new Map();
+ws.on("message", raw=>{const m=JSON.parse(raw); if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(m.error):p.resolve(m.result);}});
+await new Promise((res,rej)=>{ws.on("open",res);ws.on("error",rej);});
+const send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}));});
+const js=async e=>(await send("Runtime.evaluate",{expression:e,returnByValue:true,awaitPromise:true})).result.value;
+console.log("layers", await js("window.__egeMap.getStyle().layers.length"));
+console.log("visible", await js("window.__egeMap.getStyle().layers.filter(l=>l.layout?.visibility!=='none').map(l=>l.id).slice(0,10)"));
+console.log("src", await js("(()=>{const s=window.__egeMap.getSource('openmaptiles'); return s?{type:s.type,loaded:s.loaded? s.loaded():'n/a'}:null})()"));
+console.log("query", await js("(()=>{const m=window.__egeMap; const c=m.getCanvas(); return m.queryRenderedFeatures([[c.width/2,c.height/2]]).length})()"));
+console.log("dataurl", await js("window.__egeMap.getCanvas().toDataURL().length"));
+console.log("glerr", await js("(()=>{const g=window.__egeMap.getCanvas().getContext('webgl2'); return {err:g.getError(), ver:g.getParameter(g.VERSION), renderer:g.getParameter(g.RENDERER)}})()"));
+console.log("url", await js("window.__egeMap.getCanvas().toDataURL().slice(0,60)"));
+ws.close();

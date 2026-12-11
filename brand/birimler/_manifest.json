@@ -1,0 +1,566 @@
+[
+ {
+  "category": "fakulteler",
+  "slug": "bilgisayarvebilisimfak",
+  "name": "Bilgisayar ve Bilişim Bilimleri Fakültesi",
+  "file": "fakulteler/bilgisayarvebilisimfak.png"
+ },
+ {
+  "category": "fakulteler",
+  "slug": "birgivifak",
+  "name": "Birgivi Fakültesi",
+  "file": "fakulteler/birgivifak.png"
+ },
+ {
+  "category": "fakulteler",
+  "slug": "cesme",
+  "name": "Çeşme Turizm Fakültesi",
+  "file": "fakulteler/cesme.png"
+ },
+ {
+  "category": "fakulteler",
+  "slug": "dishek",
+  "name": "Diş Hekimliği Fakültesi",
+  "file": "fakulteler/dishek.png"
+ },
+ {
+  "category": "fakulteler",
+  "slug": "eczafak",
+  "name": "Eczacılık Fakültesi",
+  "file": "fakulteler/eczafak.png"
+ },
+ {
+  "category": "fakulteler",
+  "slug": "edefak",
+  "name": "Edebiyat Fakültesi",
+  "file": "fakulteler/edefak.png"
+ },
+ {
+  "category": "fakulteler",
+  "slug": "egitimfak",
+  "name": "Eğitim Fakültesi",
+  "file": "fakulteler/egitimfak.png"
+ },
+ {
+  "category": "fakulteler",
+  "slug": "fenfak",
+  "name": "Fen Fakültesi",
+  "file": "fakulteler/fenfak.png"
+ },
+ {
+  "category": "fakulteler",
+  "slug": "hemsirelikfak",
+  "name": "Hemşirelik Fakültesi",
+  "file": "fakulteler/hemsirelikfak.png"
+ },
+ {
+  "category": "fakulteler",
+  "slug": "ikfak",
+  "name": "İktisadi ve İdari Bilimler Fakültesi",
+  "file": "fakulteler/ikfak.png"
+ },
+ {
+  "category": "fakulteler",
+  "slug": "iletisimfak",
+  "name": "İletişim Fakültesi",
+  "file": "fakulteler/iletisimfak.png"
+ },
+ {
+  "category": "fakulteler",
+  "slug": "muhfak",
+  "name": "Mühendislik Fakültesi",
+  "file": "fakulteler/muhfak.png"
+ },
+ {
+  "category": "fakulteler",
+  "slug": "saglikbilimleri",
+  "name": "Sağlık Bilimleri Fakültesi",
+  "file": "fakulteler/saglikbilimleri.png"
+ },
+ {
+  "category": "fakulteler",
+  "slug": "sporbilimlerifak",
+  "name": "Spor Bilimleri Fakültesi",
+  "file": "fakulteler/sporbilimlerifak.png"
+ },
+ {
+  "category": "fakulteler",
+  "slug": "suurun",
+  "name": "Su Ürünleri Fakültesi",
+  "file": "fakulteler/suurun.png"
+ },
+ {
+  "category": "fakulteler",
+  "slug": "tipfak",
+  "name": "Tıp Fakültesi",
+  "file": "fakulteler/tipfak.png"
+ },
+ {
+  "category": "fakulteler",
+  "slug": "ziraatfak",
+  "name": "Ziraat Fakültesi",
+  "file": "fakulteler/ziraatfak.png"
+ },
+ {
+  "category": "myo",
+  "slug": "aliagamyo",
+  "name": "Aliağa Meslek Yüksekokulu",
+  "file": "myo/aliagamyo.png"
+ },
+ {
+  "category": "myo",
+  "slug": "atasag",
+  "name": "Atatürk Sağlık Hizmetleri MYO",
+  "file": "myo/atasag.png"
+ },
+ {
+  "category": "myo",
+  "slug": "bayindirmyo",
+  "name": "Bayındır MYO",
+  "file": "myo/bayindirmyo.png"
+ },
+ {
+  "category": "myo",
+  "slug": "bermyo",
+  "name": "Bergama MYO",
+  "file": "myo/bermyo.png"
+ },
+ {
+  "category": "myo",
+  "slug": "egemyo",
+  "name": "Ege MYO",
+  "file": "myo/egemyo.png"
+ },
+ {
+  "category": "myo",
+  "slug": "emelakinmyo",
+  "name": "Emel Akın MYO",
+  "file": "myo/emelakinmyo.png"
+ },
+ {
+  "category": "myo",
+  "slug": "havacilikmyo",
+  "name": "Havacılık MYO",
+  "file": "myo/havacilikmyo.png"
+ },
+ {
+  "category": "myo",
+  "slug": "odemismyo",
+  "name": "Ödemiş MYO",
+  "file": "myo/odemismyo.png"
+ },
+ {
+  "category": "myo",
+  "slug": "sgmyo",
+  "name": "SG MYO",
+  "file": "myo/sgmyo.png"
+ },
+ {
+  "category": "myo",
+  "slug": "tirekutsanmyo",
+  "name": "Tire Kutsan MYO",
+  "file": "myo/tirekutsanmyo.png"
+ },
+ {
+  "category": "myo",
+  "slug": "urlamyo",
+  "name": "Urla MYO",
+  "file": "myo/urlamyo.png"
+ },
+ {
+  "category": "enstituler",
+  "slug": "egitimbil",
+  "name": "Eğitim Bilimleri Enstitüsü",
+  "file": "enstituler/egitimbil.png"
+ },
+ {
+  "category": "enstituler",
+  "slug": "fenbil",
+  "name": "Fen Bilimleri Enstitüsü",
+  "file": "enstituler/fenbil.png"
+ },
+ {
+  "category": "enstituler",
+  "slug": "gunenj",
+  "name": "Güneş Enerjisi Enstitüsü",
+  "file": "enstituler/gunenj.png"
+ },
+ {
+  "category": "enstituler",
+  "slug": "maddebag",
+  "name": "Madde Bağımlılığı Enstitüsü",
+  "file": "enstituler/maddebag.png"
+ },
+ {
+  "category": "enstituler",
+  "slug": "nukleer",
+  "name": "Nükleer Bilimler Enstitüsü",
+  "file": "enstituler/nukleer.png"
+ },
+ {
+  "category": "enstituler",
+  "slug": "saglikbilimleri",
+  "name": "Sağlık Bilimleri Fakültesi",
+  "file": "enstituler/saglikbilimleri.png"
+ },
+ {
+  "category": "enstituler",
+  "slug": "sosyalbil",
+  "name": "Sosyal Bilimler Enstitüsü",
+  "file": "enstituler/sosyalbil.png"
+ },
+ {
+  "category": "enstituler",
+  "slug": "turkdunya",
+  "name": "Türk Dünyası Araştırmaları Enstitüsü",
+  "file": "enstituler/turkdunya.png"
+ },
+ {
+  "category": "enstituler",
+  "slug": "ulusbil",
+  "name": "Uluslararası Bilgisayar Enstitüsü",
+  "file": "enstituler/ulusbil.png"
+ },
+ {
+  "category": "yuksekokullar",
+  "slug": "ataturk",
+  "name": "İzmir Atatürk Sağlık Yüksekokulu",
+  "file": "yuksekokullar/ataturk.png"
+ },
+ {
+  "category": "yuksekokullar",
+  "slug": "modatasarim",
+  "name": "Moda ve Tasarım Yüksekokulu",
+  "file": "yuksekokullar/modatasarim.png"
+ },
+ {
+  "category": "yuksekokullar",
+  "slug": "turk",
+  "name": "Türk Müziği Konservatuvarı",
+  "file": "yuksekokullar/turk.png"
+ },
+ {
+  "category": "yuksekokullar",
+  "slug": "yabancidiller",
+  "name": "Yabancı Diller Yüksekokulu",
+  "file": "yuksekokullar/yabancidiller.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "adikam",
+  "name": "ADİKAM",
+  "file": "uygulama-arastirma-merkezleri/adikam.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "argefar",
+  "name": "ARGEFAR",
+  "file": "uygulama-arastirma-merkezleri/argefar.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "asi-gelistirme-uam",
+  "name": "Aşı Geliştirme UAM",
+  "file": "uygulama-arastirma-merkezleri/asi-gelistirme-uam.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "ataturk",
+  "name": "İzmir Atatürk Sağlık Yüksekokulu",
+  "file": "uygulama-arastirma-merkezleri/ataturk.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "bestmer",
+  "name": "BESTMER",
+  "file": "uygulama-arastirma-merkezleri/bestmer.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "bilgi",
+  "name": "Medya UAM",
+  "file": "uygulama-arastirma-merkezleri/bilgi.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "bilim",
+  "name": "EBİLTEM",
+  "file": "uygulama-arastirma-merkezleri/bilim.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "cevresorunlari",
+  "name": "Çevre Sorunları UAM",
+  "file": "uygulama-arastirma-merkezleri/cevresorunlari.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "cocuk egitimi uam",
+  "name": "Çocuk Eğitimi UAM",
+  "file": "uygulama-arastirma-merkezleri/cocuk egitimi uam.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "egitim",
+  "name": "Sürekli Eğitim Merkezi (EGESEM)",
+  "file": "uygulama-arastirma-merkezleri/egitim.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "emeda",
+  "name": "EMEDA",
+  "file": "uygulama-arastirma-merkezleri/emeda.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "gozlemevi",
+  "name": "Gözlemevi UAM",
+  "file": "uygulama-arastirma-merkezleri/gozlemevi.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "issagligi",
+  "name": "İş Sağlığı UAM",
+  "file": "uygulama-arastirma-merkezleri/issagligi.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "izmiruam",
+  "name": "İzmir UAM",
+  "file": "uygulama-arastirma-merkezleri/izmiruam.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "kadinsorunlari",
+  "name": "Kadın Sorunları UAM",
+  "file": "uygulama-arastirma-merkezleri/kadinsorunlari.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "kanser",
+  "name": "Kanserle Savaş UAM",
+  "file": "uygulama-arastirma-merkezleri/kanser.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "kordonkani",
+  "name": "Kordon Kanı UAM",
+  "file": "uygulama-arastirma-merkezleri/kordonkani.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "labhayvanlari",
+  "name": "Laboratuvar Hayvanları UAM",
+  "file": "uygulama-arastirma-merkezleri/labhayvanlari.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "matal",
+  "name": "EGEMATAL",
+  "file": "uygulama-arastirma-merkezleri/matal.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "olcmevedegerlendirme",
+  "name": "Ölçme ve Değerlendirme UAM",
+  "file": "uygulama-arastirma-merkezleri/olcmevedegerlendirme.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "plm",
+  "name": "Ege PLM",
+  "file": "uygulama-arastirma-merkezleri/plm.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "stratejik",
+  "name": "Stratejik Araştırmalar Merkezi UAM",
+  "file": "uygulama-arastirma-merkezleri/stratejik.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "tabiat",
+  "name": "Tabiat Tarihi UAM",
+  "file": "uygulama-arastirma-merkezleri/tabiat.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "tekaum",
+  "name": "TEKAUM",
+  "file": "uygulama-arastirma-merkezleri/tekaum.png"
+ },
+ {
+  "category": "uygulama-arastirma-merkezleri",
+  "slug": "tohum",
+  "name": "Tohum Teknolojisi UAM",
+  "file": "uygulama-arastirma-merkezleri/tohum.png"
+ },
+ {
+  "category": "diger",
+  "slug": "basinlailiskiler",
+  "name": "Basınla İlişkiler",
+  "file": "diger/basinlailiskiler.png"
+ },
+ {
+  "category": "diger",
+  "slug": "dijital-donusum",
+  "name": "Dijital Dönüşüm",
+  "file": "diger/dijital-donusum.png"
+ },
+ {
+  "category": "diger",
+  "slug": "ebelikbolumu",
+  "name": "Ebelik Bölümü",
+  "file": "diger/ebelikbolumu.png"
+ },
+ {
+  "category": "diger",
+  "slug": "ege",
+  "name": "Ege Üniversitesi",
+  "file": "diger/ege.png"
+ },
+ {
+  "category": "diger",
+  "slug": "ege-sks",
+  "name": "Ege SKS",
+  "file": "diger/ege-sks.png"
+ },
+ {
+  "category": "diger",
+  "slug": "ege55",
+  "name": "Ege 55",
+  "file": "diger/ege55.png"
+ },
+ {
+  "category": "diger",
+  "slug": "ege60",
+  "name": "Ege 60",
+  "file": "diger/ege60.png"
+ },
+ {
+  "category": "diger",
+  "slug": "egetelevizyon",
+  "name": "Ege TV",
+  "file": "diger/egetelevizyon.png"
+ },
+ {
+  "category": "diger",
+  "slug": "engelsizege",
+  "name": "Engelsiz Ege",
+  "file": "diger/engelsizege.png"
+ },
+ {
+  "category": "diger",
+  "slug": "etnografya",
+  "name": "Etnografya Müzesi",
+  "file": "diger/etnografya.png"
+ },
+ {
+  "category": "diger",
+  "slug": "eusk",
+  "name": "Gençlik ve Spor Kulübü",
+  "file": "diger/eusk.png"
+ },
+ {
+  "category": "diger",
+  "slug": "hastane50",
+  "name": "Hastane 50. Yıl",
+  "file": "diger/hastane50.png"
+ },
+ {
+  "category": "diger",
+  "slug": "kadincalismalari",
+  "name": "Kadın Çalışmaları",
+  "file": "diger/kadincalismalari.png"
+ },
+ {
+  "category": "diger",
+  "slug": "kan",
+  "name": "Kan Merkezi",
+  "file": "diger/kan.png"
+ },
+ {
+  "category": "diger",
+  "slug": "kariyer-planlama",
+  "name": "Kariyer Planlama",
+  "file": "diger/kariyer-planlama.png"
+ },
+ {
+  "category": "diger",
+  "slug": "kit-vak",
+  "name": "KİT Vakfı",
+  "file": "diger/kit-vak.png"
+ },
+ {
+  "category": "diger",
+  "slug": "korumaveguvenlik",
+  "name": "Koruma ve Güvenlik",
+  "file": "diger/korumaveguvenlik.png"
+ },
+ {
+  "category": "diger",
+  "slug": "mezunlarla-iliskiler",
+  "name": "Mezunlarla İlişkiler",
+  "file": "diger/mezunlarla-iliskiler.png"
+ },
+ {
+  "category": "diger",
+  "slug": "ogrenci-koordinatorlugu",
+  "name": "Öğrenci Koordinatörlüğü",
+  "file": "diger/ogrenci-koordinatorlugu.png"
+ },
+ {
+  "category": "diger",
+  "slug": "ogrencikonseyi",
+  "name": "Öğrenci Konseyi",
+  "file": "diger/ogrencikonseyi.png"
+ },
+ {
+  "category": "diger",
+  "slug": "ogretim-tek-koor",
+  "name": "Öğretim Teknolojileri Koordinatörlüğü",
+  "file": "diger/ogretim-tek-koor.png"
+ },
+ {
+  "category": "diger",
+  "slug": "orhun-koordinatorlugu",
+  "name": "Orhun Koordinatörlüğü",
+  "file": "diger/orhun-koordinatorlugu.png"
+ },
+ {
+  "category": "diger",
+  "slug": "ozelegitimbolumu",
+  "name": "Özel Eğitim Bölümü",
+  "file": "diger/ozelegitimbolumu.png"
+ },
+ {
+  "category": "diger",
+  "slug": "sutteknolojisibolumu",
+  "name": "Süt Teknolojisi Bölümü",
+  "file": "diger/sutteknolojisibolumu.png"
+ },
+ {
+  "category": "diger",
+  "slug": "tekstil",
+  "name": "Tekstil Mühendisliği",
+  "file": "diger/tekstil.png"
+ },
+ {
+  "category": "diger",
+  "slug": "tobir",
+  "name": "TOBİR",
+  "file": "diger/tobir.png"
+ },
+ {
+  "category": "diger",
+  "slug": "turkdili",
+  "name": "Türk Dili Bölümü",
+  "file": "diger/turkdili.png"
+ },
+ {
+  "category": "diger",
+  "slug": "uluslararasi-iliskiler",
+  "name": "Uluslararası İlişkiler",
+  "file": "diger/uluslararasi-iliskiler.png"
+ }
+]

@@ -1,0 +1,22 @@
+# Bağımlılıklar
+node_modules/
+
+# Derleme çıktıları
+dist/
+app/android/app/src/main/assets/public/
+app/public/maplibre-worker.js
+
+# Ortam ve editör dosyaları
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Android
+app/android/.gradle/
+app/android/build/
+app/android/app/build/
+app/android/local.properties
+app/android/capacitor-cordova-android-plugins/

@@ -1,0 +1,11 @@
+import { chromium } from "playwright-core";
+const browser = await chromium.launch({ executablePath: "/home/mrtfff/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome", args:["--no-sandbox"] });
+const page = await browser.newPage({ viewport:{width:1280,height:900} });
+await page.goto("http://localhost:4173/", {waitUntil:"domcontentloaded"});
+await page.waitForTimeout(700);
+await page.getByRole("button",{name:/^Devam$/}).click();
+await page.getByRole("button",{name:/^Devam$/}).click();
+await page.getByRole("button",{name:/^Başla$/}).click();
+await page.waitForTimeout(5000);
+await page.screenshot({path:"/tmp/opencode/ege/shots/50-desktop-map.png"});
+await browser.close();

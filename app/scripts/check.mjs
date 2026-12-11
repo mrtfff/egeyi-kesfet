@@ -1,0 +1,20 @@
+import { chromium } from "playwright-core";
+const browser = await chromium.launch({ executablePath: "/home/mrtfff/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome", args:["--no-sandbox","--enable-unsafe-swiftshader","--use-gl=angle","--use-angle=swiftshader"] });
+const page = await browser.newPage({ viewport:{width:430,height:900} });
+page.on("console", m => console.log("CONSOLE", m.type(), m.text().slice(0,300)));
+page.on("pageerror", e => console.log("PAGEERROR", e.message));
+page.on("requestfailed", r => console.log("FAILED", r.url().slice(0,120), r.failure()?.errorText));
+await page.goto("http://localhost:5175/", {waitUntil:"networkidle"});
+await page.waitForTimeout(1000);
+await page.getByRole("button",{name:/Devam/}).click();
+await page.getByRole("button",{name:/Devam/}).click();
+await page.getByRole("button",{name:/^Başla$/}).click();
+await page.waitForTimeout(8000);
+console.log("canvas", await page.locator("canvas.maplibregl-canvas").count());
+const info = await page.evaluate(() => {
+  const c = document.querySelector("canvas.maplibregl-canvas");
+  return { w: c?.width, h: c?.height, gl: !!(c && (c.getContext("webgl2") || c.getContext("webgl"))) };
+});
+console.log("info", info);
+await page.screenshot({path:"/tmp/opencode/ege/shots/map2.png"});
+await browser.close();

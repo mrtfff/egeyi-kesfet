@@ -1,0 +1,217 @@
+/* ============================================================
+   Ege Üniversitesi — Tasarım Token'ları
+   Kaynak: resmî kurumsal kimlik kılavuzu + egelogo arşivi
+   Not: Logo renkleri CMYK'dan örneklendi; HEX değerleri ekran
+   karşılığıdır. Baskıda daima CMYK değerlerini kullanın.
+   ============================================================ */
+
+/* ---- Tipografi: Montserrat (Microgramma/Eurostile yerine) ----
+   Microgramma Becker Med Extd ve Eurostile ticari fontlardır.
+   Montserrat, OFL lisanslı, Türkçe karakter destekli en yakın
+   açık kaynak ikamedir. Üretimde lisanslı font varsa önce o
+   yüklenir (aşağıdaki font-family yığını). */
+@font-face {
+  font-family: "Ege Sans";
+  src: url("../brand/fonts/montserrat-var-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Ege Sans";
+  src: url("../brand/fonts/montserrat-var-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC,
+    U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* ---- Marka renkleri ---- */
+  --ege-navy-950: #0e0e2a;
+  --ege-navy-900: #141339;
+  --ege-navy-800: #191849;
+  --ege-navy-700: #1f1e58;
+  --ege-navy-600: #242368; /* Ege Laciverti — logo çekirdeği */
+  --ege-navy-500: #3a3977;
+  --ege-navy-400: #545389;
+  --ege-navy-300: #7c7ba4;
+  --ege-navy-200: #a7a7c3;
+  --ege-navy-100: #d3d3e1;
+  --ege-navy-50:  #edecf5;
+
+  /* Kurumsal kimlikte ölçülen diğer lacivertler (referans) */
+  --ege-navy-ink: #203864; /* resmî şablon metin rengi */
+  --ege-navy-web: #0e2d6d; /* ege.edu.tr web rengi */
+
+  --ege-turkuaz-100: #ecf8fc;
+  --ege-turkuaz-200: #d9f0f9;
+  --ege-turkuaz-300: #b9e4f5;
+  --ege-turkuaz-400: #a0daf1;
+  --ege-turkuaz-500: #80cdec; /* Ege Turkuazı — logo açık mavi */
+  --ege-turkuaz-600: #5fbee6;
+  --ege-turkuaz-700: #3fa9d9;
+
+  --ege-cyan-600: #0d71d1;
+  --ege-cyan-500: #00b0f0; /* şablon vurgu camgöbeği */
+  --ege-cyan-400: #51d6f7;
+
+  /* ---- Nötrler ---- */
+  --ege-white: #ffffff;
+  --ege-paper: #f5fafd;
+  --ege-mist:  #eaf3f8;
+  --ege-line:  #d8e3ec;
+  --ege-slate: #5c6b8a;
+  --ege-muted: #7b8aa6;
+  --ege-ink:   #101433;
+
+  /* ---- Anlamsal renkler ---- */
+  --ege-success: #147a4f;
+  --ege-warning: #9a5b00;
+  --ege-danger:  #c62828;
+  --ege-info:    #0d71d1;
+
+  /* ---- Roller (açık tema) ---- */
+  --color-bg: var(--ege-paper);
+  --color-surface: var(--ege-white);
+  --color-surface-2: var(--ege-mist);
+  --color-text: var(--ege-ink);
+  --color-text-muted: var(--ege-slate);
+  --color-text-subtle: var(--ege-muted);
+  --color-heading: var(--ege-navy-600);
+  --color-border: var(--ege-line);
+  --color-primary: var(--ege-navy-600);
+  --color-primary-hover: var(--ege-navy-700);
+  --color-on-primary: var(--ege-white);
+  --color-accent: var(--ege-cyan-500);
+  --color-accent-text: var(--ege-cyan-600);
+  --color-focus: var(--ege-cyan-500);
+  --color-link: var(--ege-cyan-600);
+
+  /* ---- Tipografi ---- */
+  --font-sans: "Microgramma Becker Med Extd", "Eurostile", "Ege Sans",
+    Montserrat, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo,
+    Consolas, monospace;
+
+  --fs-display-xl: 4rem;      /* 64 */
+  --fs-display-lg: 3rem;      /* 48 */
+  --fs-h1: 2.375rem;          /* 38 */
+  --fs-h2: 1.875rem;          /* 30 */
+  --fs-h3: 1.5rem;            /* 24 */
+  --fs-h4: 1.25rem;           /* 20 */
+  --fs-body-lg: 1.125rem;     /* 18 */
+  --fs-body: 1rem;            /* 16 */
+  --fs-body-sm: 0.875rem;     /* 14 */
+  --fs-caption: 0.75rem;      /* 12 */
+  --fs-overline: 0.75rem;     /* 12 */
+
+  --lh-tight: 1.05;
+  --lh-heading: 1.15;
+  --lh-body: 1.6;
+  --lh-relaxed: 1.7;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-overline: 0.12em;
+
+  /* ---- Boşluk (4px taban) ---- */
+  --space-1: 0.25rem;   /* 4  */
+  --space-2: 0.5rem;    /* 8  */
+  --space-3: 0.75rem;   /* 12 */
+  --space-4: 1rem;      /* 16 */
+  --space-5: 1.25rem;   /* 20 */
+  --space-6: 1.5rem;    /* 24 */
+  --space-8: 2rem;      /* 32 */
+  --space-10: 2.5rem;   /* 40 */
+  --space-12: 3rem;     /* 48 */
+  --space-16: 4rem;     /* 64 */
+  --space-20: 5rem;     /* 80 */
+  --space-24: 6rem;     /* 96 */
+
+  /* ---- Yarıçap ---- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-pill: 999px;
+
+  /* ---- Gölge ---- */
+  --shadow-xs: 0 1px 2px rgba(18, 20, 58, 0.06);
+  --shadow-sm: 0 1px 2px rgba(18, 20, 58, 0.06),
+    0 2px 6px rgba(18, 20, 58, 0.07);
+  --shadow-md: 0 4px 12px rgba(18, 20, 58, 0.08),
+    0 2px 4px rgba(18, 20, 58, 0.05);
+  --shadow-lg: 0 12px 32px rgba(18, 20, 58, 0.12);
+  --shadow-xl: 0 24px 64px rgba(18, 20, 58, 0.18);
+  --shadow-focus: 0 0 0 3px rgba(0, 176, 240, 0.35);
+
+  /* ---- Hareket ---- */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --dur-ambient: 6000ms;
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-wave: cubic-bezier(0.45, 0, 0.55, 1);
+
+  /* ---- Düzen ---- */
+  --container-sm: 640px;
+  --container-md: 880px;
+  --container-lg: 1120px;
+  --container-xl: 1280px;
+  --gutter: var(--space-6);
+  --header-h: 72px;
+  --tap-min: 44px;
+}
+
+/* ---- Koyu tema ---- */
+:root[data-theme="dark"],
+.ege-dark {
+  --color-bg: var(--ege-navy-950);
+  --color-surface: var(--ege-navy-900);
+  --color-surface-2: var(--ege-navy-800);
+  --color-text: #ecf8fc;
+  --color-text-muted: #a7a7c3;
+  --color-text-subtle: #7c7ba4;
+  --color-heading: #ffffff;
+  --color-border: rgba(255, 255, 255, 0.14);
+  --color-primary: var(--ege-cyan-400);
+  --color-primary-hover: var(--ege-turkuaz-500);
+  --color-on-primary: var(--ege-navy-950);
+  --color-accent: var(--ege-cyan-400);
+  --color-accent-text: var(--ege-cyan-400);
+  --color-focus: var(--ege-cyan-400);
+  --color-link: var(--ege-cyan-400);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-ambient: 0ms;
+  }
+}

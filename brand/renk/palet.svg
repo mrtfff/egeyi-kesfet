@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1196" width="1500" height="1196">
+<rect width="1500" height="1196" fill="#F5FAFD"/>
+<text x="60" y="86" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="44" font-weight="800" fill="#242368">Ege Üniversitesi · Renk Paleti</text>
+<text x="60" y="126" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="18" fill="#5C6B8A">Kurumsal kimlik kılavuzu (2018) ve resmî logo arşivinden · HEX değerleri ekran karşılığıdır, baskıda CMYK kullanın.</text>
+<text x="60" y="180" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="22" font-weight="700" fill="#203864">Kurumsal</text>
+<rect x="60.0" y="204" width="334.5" height="150" rx="14" fill="#242368" stroke="#D8E3EC"/>
+<text x="74.0" y="308" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Ege Laciverti</text>
+<text x="74.0" y="332" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#FFFFFF" opacity=".9">#242368</text>
+<text x="74.0" y="350" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="11" fill="#FFFFFF" opacity=".75">C100 M100 Y30 K10</text>
+<rect x="408.5" y="204" width="334.5" height="150" rx="14" fill="#80CDEC" stroke="#D8E3EC"/>
+<text x="422.5" y="308" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#242368">Ege Turkuazı</text>
+<text x="422.5" y="332" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#242368" opacity=".9">#80CDEC</text>
+<text x="422.5" y="350" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="11" fill="#242368" opacity=".75">C50 M0 Y5 K0</text>
+<rect x="757.0" y="204" width="334.5" height="150" rx="14" fill="#00B0F0" stroke="#D8E3EC"/>
+<text x="771.0" y="308" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#242368">Camgöbeği</text>
+<text x="771.0" y="332" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#242368" opacity=".9">#00B0F0</text>
+<text x="771.0" y="350" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="11" fill="#242368" opacity=".75">vurgu</text>
+<rect x="1105.5" y="204" width="334.5" height="150" rx="14" fill="#0D71D1" stroke="#D8E3EC"/>
+<text x="1119.5" y="308" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Derin mavi</text>
+<text x="1119.5" y="332" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#FFFFFF" opacity=".9">#0D71D1</text>
+<text x="1119.5" y="350" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="11" fill="#FFFFFF" opacity=".75">metin vurgusu</text>
+<text x="60" y="414" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="22" font-weight="700" fill="#203864">Lacivert skalası</text>
+<rect x="60.0" y="438" width="112.7" height="150" rx="14" fill="#0E0E2A" stroke="#D8E3EC"/>
+<text x="74.0" y="542" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">950</text>
+<text x="74.0" y="566" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#FFFFFF" opacity=".9">#0E0E2A</text>
+<rect x="186.7" y="438" width="112.7" height="150" rx="14" fill="#141339" stroke="#D8E3EC"/>
+<text x="200.7" y="542" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">900</text>
+<text x="200.7" y="566" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#FFFFFF" opacity=".9">#141339</text>
+<rect x="313.5" y="438" width="112.7" height="150" rx="14" fill="#191849" stroke="#D8E3EC"/>
+<text x="327.5" y="542" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">800</text>
+<text x="327.5" y="566" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#FFFFFF" opacity=".9">#191849</text>
+<rect x="440.2" y="438" width="112.7" height="150" rx="14" fill="#1F1E58" stroke="#D8E3EC"/>
+<text x="454.2" y="542" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">700</text>
+<text x="454.2" y="566" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#FFFFFF" opacity=".9">#1F1E58</text>
+<rect x="566.9" y="438" width="112.7" height="150" rx="14" fill="#242368" stroke="#D8E3EC"/>
+<text x="580.9" y="542" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">600</text>
+<text x="580.9" y="566" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#FFFFFF" opacity=".9">#242368</text>
+<rect x="693.6" y="438" width="112.7" height="150" rx="14" fill="#3A3977" stroke="#D8E3EC"/>
+<text x="707.6" y="542" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">500</text>
+<text x="707.6" y="566" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#FFFFFF" opacity=".9">#3A3977</text>
+<rect x="820.4" y="438" width="112.7" height="150" rx="14" fill="#545389" stroke="#D8E3EC"/>
+<text x="834.4" y="542" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">400</text>
+<text x="834.4" y="566" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#FFFFFF" opacity=".9">#545389</text>
+<rect x="947.1" y="438" width="112.7" height="150" rx="14" fill="#7C7BA4" stroke="#D8E3EC"/>
+<text x="961.1" y="542" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#242368">300</text>
+<text x="961.1" y="566" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#242368" opacity=".9">#7C7BA4</text>
+<rect x="1073.8" y="438" width="112.7" height="150" rx="14" fill="#A7A7C3" stroke="#D8E3EC"/>
+<text x="1087.8" y="542" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#242368">200</text>
+<text x="1087.8" y="566" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#242368" opacity=".9">#A7A7C3</text>
+<rect x="1200.5" y="438" width="112.7" height="150" rx="14" fill="#D3D3E1" stroke="#D8E3EC"/>
+<text x="1214.5" y="542" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#242368">100</text>
+<text x="1214.5" y="566" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#242368" opacity=".9">#D3D3E1</text>
+<rect x="1327.3" y="438" width="112.7" height="150" rx="14" fill="#EDECF5" stroke="#D8E3EC"/>
+<text x="1341.3" y="542" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#242368">50</text>
+<text x="1341.3" y="566" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#242368" opacity=".9">#EDECF5</text>
+<text x="60" y="648" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="22" font-weight="700" fill="#203864">Turkuaz skalası</text>
+<rect x="60.0" y="672" width="185.1" height="150" rx="14" fill="#3FA9D9" stroke="#D8E3EC"/>
+<text x="74.0" y="776" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">700</text>
+<text x="74.0" y="800" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#FFFFFF" opacity=".9">#3FA9D9</text>
+<rect x="259.1" y="672" width="185.1" height="150" rx="14" fill="#5FBEE6" stroke="#D8E3EC"/>
+<text x="273.1" y="776" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#242368">600</text>
+<text x="273.1" y="800" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#242368" opacity=".9">#5FBEE6</text>
+<rect x="458.3" y="672" width="185.1" height="150" rx="14" fill="#80CDEC" stroke="#D8E3EC"/>
+<text x="472.3" y="776" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#242368">500</text>
+<text x="472.3" y="800" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#242368" opacity=".9">#80CDEC</text>
+<rect x="657.4" y="672" width="185.1" height="150" rx="14" fill="#A0DAF1" stroke="#D8E3EC"/>
+<text x="671.4" y="776" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#242368">400</text>
+<text x="671.4" y="800" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#242368" opacity=".9">#A0DAF1</text>
+<rect x="856.6" y="672" width="185.1" height="150" rx="14" fill="#B9E4F5" stroke="#D8E3EC"/>
+<text x="870.6" y="776" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#242368">300</text>
+<text x="870.6" y="800" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#242368" opacity=".9">#B9E4F5</text>
+<rect x="1055.7" y="672" width="185.1" height="150" rx="14" fill="#D9F0F9" stroke="#D8E3EC"/>
+<text x="1069.7" y="776" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#242368">200</text>
+<text x="1069.7" y="800" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#242368" opacity=".9">#D9F0F9</text>
+<rect x="1254.9" y="672" width="185.1" height="150" rx="14" fill="#ECF8FC" stroke="#D8E3EC"/>
+<text x="1268.9" y="776" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#242368">100</text>
+<text x="1268.9" y="800" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#242368" opacity=".9">#ECF8FC</text>
+<text x="60" y="882" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="22" font-weight="700" fill="#203864">Nötr ve anlamsal</text>
+<rect x="60.0" y="906" width="160.2" height="150" rx="14" fill="#101433" stroke="#D8E3EC"/>
+<text x="74.0" y="1010" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Mürekkep</text>
+<text x="74.0" y="1034" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#FFFFFF" opacity=".9">#101433</text>
+<rect x="234.2" y="906" width="160.2" height="150" rx="14" fill="#5C6B8A" stroke="#D8E3EC"/>
+<text x="248.2" y="1010" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Slate</text>
+<text x="248.2" y="1034" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#FFFFFF" opacity=".9">#5C6B8A</text>
+<rect x="408.5" y="906" width="160.2" height="150" rx="14" fill="#7B8AA6" stroke="#D8E3EC"/>
+<text x="422.5" y="1010" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#242368">Muted</text>
+<text x="422.5" y="1034" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#242368" opacity=".9">#7B8AA6</text>
+<rect x="582.8" y="906" width="160.2" height="150" rx="14" fill="#D8E3EC" stroke="#D8E3EC"/>
+<text x="596.8" y="1010" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#242368">Çizgi</text>
+<text x="596.8" y="1034" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#242368" opacity=".9">#D8E3EC</text>
+<rect x="757.0" y="906" width="160.2" height="150" rx="14" fill="#F5FAFD" stroke="#D8E3EC"/>
+<text x="771.0" y="1010" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#242368">Paper</text>
+<text x="771.0" y="1034" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#242368" opacity=".9">#F5FAFD</text>
+<rect x="931.2" y="906" width="160.2" height="150" rx="14" fill="#147A4F" stroke="#D8E3EC"/>
+<text x="945.2" y="1010" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Başarı</text>
+<text x="945.2" y="1034" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#FFFFFF" opacity=".9">#147A4F</text>
+<rect x="1105.5" y="906" width="160.2" height="150" rx="14" fill="#9A5B00" stroke="#D8E3EC"/>
+<text x="1119.5" y="1010" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Uyarı</text>
+<text x="1119.5" y="1034" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#FFFFFF" opacity=".9">#9A5B00</text>
+<rect x="1279.8" y="906" width="160.2" height="150" rx="14" fill="#C62828" stroke="#D8E3EC"/>
+<text x="1293.8" y="1010" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Hata</text>
+<text x="1293.8" y="1034" font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#FFFFFF" opacity=".9">#C62828</text>
+<text x="60" y="1136" font-family="Montserrat,DejaVu Sans,sans-serif" font-size="14" fill="#7B8AA6">Kontrast: #242368/beyaz 13.9:1 · #5C6B8A/beyaz 5.4:1 · #00B0F0/beyaz 2.5:1 (metin için kullanmayın) · #51D6F7/#0E0E2A 11.0:1</text>
+</svg>

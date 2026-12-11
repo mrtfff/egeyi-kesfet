@@ -1,0 +1,17 @@
+import WebSocket from "ws";
+const list = await (await fetch("http://localhost:9222/json/list")).json();
+const target = list.find(t => t.url.startsWith("https://localhost")) || list[0];
+const ws = new WebSocket(target.webSocketDebuggerUrl);
+let id=0; const pending=new Map();
+ws.on("message", raw=>{const m=JSON.parse(raw); if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(m.error):p.resolve(m.result);}});
+await new Promise((res,rej)=>{ws.on("open",res);ws.on("error",rej);});
+const send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}));});
+const js=async e=>(await send("Runtime.evaluate",{expression:e,returnByValue:true,awaitPromise:true})).result.value;
+console.log("online", await js("navigator.onLine"));
+console.log("ua", await js("navigator.userAgent"));
+console.log("webgl2", await js("(()=>{const c=document.createElement('canvas'); return !!c.getContext('webgl2')})()"));
+console.log("webgl1", await js("(()=>{const c=document.createElement('canvas'); return !!c.getContext('webgl')})()"));
+console.log("resources", JSON.stringify(await js("performance.getEntriesByType('resource').filter(r=>/openfreemap|maplibre|worker|tiles/.test(r.name)).map(r=>({n:r.name.slice(0,90),d:Math.round(r.duration),s:r.transferSize})).slice(-20)"),null,1));
+console.log("canvas size", await js("(()=>{const c=document.querySelector('.maplibregl-canvas'); return c?{w:c.width,h:c.height}:null})()"));
+console.log("style", await js("(()=>{const c=document.querySelector('.maplibregl-canvas'); if(!c)return null; const g=c.getContext('webgl2')||c.getContext('webgl'); return g?{lost:g.isContextLost()}:null})()"));
+ws.close();

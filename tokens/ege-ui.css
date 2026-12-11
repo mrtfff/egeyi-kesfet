@@ -1,0 +1,191 @@
+/* ============================================================
+   Ege UI — başlangıç bileşenleri
+   tokens.css'ten sonra yükleyin. Sınıf adları projeye göre
+   değiştirilebilir; amaç token'ların doğru kullanımını göstermek.
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 var(--space-3);
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--fs-h1); letter-spacing: var(--tracking-tight); }
+h2 { font-size: var(--fs-h2); letter-spacing: -0.01em; }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-h4); font-weight: var(--fw-semibold); }
+
+p { margin: 0 0 var(--space-4); }
+a { color: var(--color-link); text-underline-offset: 3px; }
+img, svg { max-width: 100%; height: auto; }
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+::selection {
+  background: var(--ege-turkuaz-300);
+  color: var(--ege-navy-900);
+}
+
+/* ---- Düzen ---- */
+.ege-container {
+  width: 100%;
+  max-width: var(--container-lg);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.ege-stack > * + * { margin-top: var(--space-4); }
+
+/* ---- Butonlar ---- */
+.ege-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-6);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: inherit;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-body-sm);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--dur-base) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-base) var(--ease-standard);
+}
+
+.ege-btn:hover { background: var(--color-primary-hover); }
+.ege-btn:active { transform: translateY(1px); }
+
+.ege-btn--ghost {
+  background: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-border);
+}
+.ege-btn--ghost:hover {
+  background: var(--color-surface-2);
+  border-color: var(--color-primary);
+}
+
+.ege-btn--accent {
+  background: var(--ege-cyan-600);
+  color: var(--ege-white);
+}
+.ege-btn--accent:hover { background: var(--ege-cyan-500); color: var(--ege-navy-950); }
+
+.ege-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---- Kart ---- */
+.ege-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+
+.ege-card--raised { box-shadow: var(--shadow-lg); }
+.ege-card--flat { box-shadow: none; }
+
+/* ---- Çip / etiket ---- */
+.ege-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--ege-turkuaz-100);
+  color: var(--ege-navy-700);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-semibold);
+}
+
+.ege-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--ege-navy-600);
+  color: var(--ege-white);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-wide);
+}
+
+/* ---- Form ---- */
+.ege-input {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-3) var(--space-4);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.ege-input::placeholder { color: var(--color-text-subtle); }
+.ege-input:focus {
+  border-color: var(--color-focus);
+  box-shadow: var(--shadow-focus);
+  outline: none;
+}
+
+/* ---- Dalga ayırıcı ---- */
+.ege-wave {
+  display: block;
+  width: 100%;
+  height: clamp(90px, 16vw, 220px);
+  background: url("../brand/doku/dalga.svg") center bottom / 100% auto no-repeat;
+}
+
+/* ---- Erişilebilirlik ---- */
+.ege-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
